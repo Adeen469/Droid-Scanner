@@ -1,0 +1,20 @@
+# Phone ki reports — personal data hota hai (app naam, file path, usage).
+# Kabhi repo me nahi.
+reports/
+*.log
+droid-scanner-error.log
+phone-inspector-error.log
+
+# Google ke ADB binaries (SDK license — redistribute nahi karte)
+tools/
+platform-tools/
+
+# Local config: last Wi-Fi phone ka IP:port isme hota hai
+.droid-scanner-local.json
+.phone-inspector-local.json
+
+# Build / packages
+node_modules/
+*.zip
+.DS_Store
+Thumbs.db

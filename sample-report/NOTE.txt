@@ -1,0 +1,4 @@
+Ye SAMPLE report hai v2 ki - ek nakli (mock) kharab phone par bani hui, taaki format dikh jaye:
+KYC trojan (infected), SD card + profile + MediaStore access, duplicates ki 3 category
+(exact naam alag bhi, similar naam, similar content 80%), background + battery.
+Kisi real phone ka data nahi hai. Real scan tumhare PC par hoga.

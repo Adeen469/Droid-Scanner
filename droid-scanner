@@ -1,0 +1,3 @@
+#!/bin/sh
+# Droid Scanner — Android phone ka read-only scanner (USB ya Wi-Fi)
+exec node "$(dirname "$0")/src/cli.js" "$@"

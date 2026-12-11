@@ -1,0 +1,112 @@
+AUDIT LOG — is scan me phone par chali har command (sab read-only).
+Khud check kar lo: koi install/uninstall/delete/settings-change command nahi hai.
+Serial privacy ke liye masked hai (jab tak --show-identifiers na diya ho).
+
+2026-12-11T10:41:31.326Z  ok    87ms  adb devices -l
+2026-12-11T10:41:31.417Z  ok    86ms  adb -s R5***99 shell getprop
+2026-12-11T10:41:31.505Z  ok    87ms  adb -s R5***99 shell getenforce
+2026-12-11T10:41:31.585Z  ok    80ms  adb -s R5***99 shell cat /proc/uptime
+2026-12-11T10:41:31.669Z  ok    82ms  adb -s R5***99 shell cat /proc/cpuinfo
+2026-12-11T10:41:31.753Z  ok    84ms  adb -s R5***99 shell cat /sys/devices/system/cpu/cpu0/cpufreq/cpuinfo_max_freq
+2026-12-11T10:41:31.834Z  ok    81ms  adb -s R5***99 shell cat /proc/meminfo
+2026-12-11T10:41:31.919Z  ok    85ms  adb -s R5***99 shell df -k
+2026-12-11T10:41:32.000Z  ok    81ms  adb -s R5***99 shell dumpsys battery
+2026-12-11T10:41:32.087Z  ok    87ms  adb -s R5***99 shell cat /sys/class/power_supply/battery/cycle_count
+2026-12-11T10:41:32.178Z  ok    90ms  adb -s R5***99 shell wm size
+2026-12-11T10:41:32.266Z  ok    88ms  adb -s R5***99 shell wm density
+2026-12-11T10:41:32.354Z  ok    88ms  adb -s R5***99 shell dumpsys display
+2026-12-11T10:41:32.441Z  ok    87ms  adb -s R5***99 shell dumpsys sensorservice
+2026-12-11T10:41:32.526Z  ok    84ms  adb -s R5***99 shell dumpsys media.camera
+2026-12-11T10:41:32.613Z  ok    86ms  adb -s R5***99 shell pm list features
+2026-12-11T10:41:32.698Z  ok    84ms  adb -s R5***99 shell cat /proc/bus/input/devices
+2026-12-11T10:41:32.788Z  ok    89ms  adb -s R5***99 shell dumpsys audio
+2026-12-11T10:41:32.876Z  ok    88ms  adb -s R5***99 shell dumpsys usb
+2026-12-11T10:41:32.968Z  ok    92ms  adb -s R5***99 shell dumpsys thermalservice
+2026-12-11T10:41:33.050Z  ok    81ms  adb -s R5***99 shell pm list packages -3 -f -i
+2026-12-11T10:41:33.141Z  ok    91ms  adb -s R5***99 shell pm list packages -s
+2026-12-11T10:41:33.231Z  ok    90ms  adb -s R5***99 shell pm list packages -d
+2026-12-11T10:41:33.312Z  ok    80ms  adb -s R5***99 shell settings get secure enabled_accessibility_services
+2026-12-11T10:41:33.394Z  ok    82ms  adb -s R5***99 shell settings get secure enabled_notification_listeners
+2026-12-11T10:41:33.482Z  ok    88ms  adb -s R5***99 shell settings get secure sms_default_application
+2026-12-11T10:41:33.575Z  ok    93ms  adb -s R5***99 shell settings get secure default_input_method
+2026-12-11T10:41:33.658Z  ok    83ms  adb -s R5***99 shell settings get global install_non_market_apps
+2026-12-11T10:41:33.745Z  ok    87ms  adb -s R5***99 shell settings get secure install_non_market_apps
+2026-12-11T10:41:33.828Z  ok    83ms  adb -s R5***99 shell settings get global package_verifier_enable
+2026-12-11T10:41:33.913Z  ok    85ms  adb -s R5***99 shell dumpsys device_policy
+2026-12-11T10:41:33.995Z  ok    82ms  adb -s R5***99 shell pm list users
+2026-12-11T10:41:34.081Z  ok    85ms  adb -s R5***99 shell dumpsys package com.whatsapp
+2026-12-11T10:41:34.170Z  ok    87ms  adb -s R5***99 shell dumpsys package com.instagram.android
+2026-12-11T10:41:34.265Z  ok    94ms  adb -s R5***99 shell dumpsys package com.google.android.youtube
+2026-12-11T10:41:34.360Z  ok    94ms  adb -s R5***99 shell dumpsys package com.sbi.kyc.update
+2026-12-11T10:41:34.447Z  ok    87ms  adb -s R5***99 shell appops get com.sbi.kyc.update SYSTEM_ALERT_WINDOW
+2026-12-11T10:41:34.531Z  ok    83ms  adb -s R5***99 shell dumpsys package com.topjohnwu.magisk
+2026-12-11T10:41:34.620Z  ok    89ms  adb -s R5***99 shell dumpsys package com.free.vpn.proxy
+2026-12-11T10:41:34.721Z  ok    101ms  adb -s R5***99 shell dumpsys package com.spotify.music
+2026-12-11T10:41:34.813Z  ok    90ms  adb -s R5***99 shell settings get secure lockscreen.disabled
+2026-12-11T10:41:34.907Z  ok    94ms  adb -s R5***99 shell dumpsys lock_settings
+2026-12-11T10:41:35.003Z  ok    96ms  adb -s R5***99 shell settings get global development_settings_enabled
+2026-12-11T10:41:35.090Z  ok    87ms  adb -s R5***99 shell settings get global adb_enabled
+2026-12-11T10:41:35.176Z  ok    86ms  adb -s R5***99 shell settings get global http_proxy
+2026-12-11T10:41:35.263Z  ok    87ms  adb -s R5***99 shell settings get global private_dns_mode
+2026-12-11T10:41:35.353Z  ok    90ms  adb -s R5***99 shell settings get global private_dns_specifier
+2026-12-11T10:41:35.458Z  ok    105ms  adb -s R5***99 shell ls /data/misc/user/0/cacerts-added
+2026-12-11T10:41:35.543Z  ok    85ms  adb -s R5***99 shell dumpsys connectivity
+2026-12-11T10:41:35.629Z  ok    86ms  adb -s R5***99 shell settings get secure location_mode
+2026-12-11T10:41:35.717Z  ok    88ms  adb -s R5***99 shell appops query-op MOCK_LOCATION allow
+2026-12-11T10:41:35.811Z  ok    94ms  adb -s R5***99 shell cmd appops query-op MOCK_LOCATION allow
+2026-12-11T10:41:35.898Z  ok    87ms  adb -s R5***99 shell ls -d /system/xbin/su /system/bin/su /sbin/su /system/app/Superuser.apk /data/adb/magisk 2>/dev/null
+2026-12-11T10:41:35.989Z  ok    91ms  adb -s R5***99 shell cat /proc/mounts
+2026-12-11T10:41:36.075Z  ok    84ms  adb -s R5***99 shell ls /storage
+2026-12-11T10:41:36.165Z  ok    89ms  adb -s R5***99 shell ls /storage/emulated
+2026-12-11T10:41:36.250Z  ok    84ms  adb -s R5***99 shell find /sdcard -type f -exec ls -ln {} + 2>/dev/null | head -n 60000
+2026-12-11T10:41:36.343Z  ok    92ms  adb -s R5***99 shell find /storage/emulated/10 -type f -exec ls -ln {} + 2>/dev/null | head -n 59968
+2026-12-11T10:41:36.442Z  ok    99ms  adb -s R5***99 shell find /storage/1234-ABCD -type f -exec ls -ln {} + 2>/dev/null | head -n 59967
+2026-12-11T10:41:36.530Z  ok    88ms  adb -s R5***99 shell find /data/local/tmp -type f -exec ls -ln {} + 2>/dev/null | head -n 59964
+2026-12-11T10:41:36.617Z  ok    87ms  adb -s R5***99 shell content query --uri content://media/external/file --projection _data:_size:date_modified 2>/dev/null | head -n 60000
+2026-12-11T10:41:36.704Z  ok    86ms  adb -s R5***99 shell ls /sdcard/Android/data 2>/dev/null | head -n 3
+2026-12-11T10:41:36.789Z  ok    85ms  adb -s R5***99 shell ls /sdcard/Android/media 2>/dev/null | head -n 3
+2026-12-11T10:41:36.887Z  ok    97ms  adb -s R5***99 shell ls /sdcard/Android/obb 2>/dev/null | head -n 3
+2026-12-11T10:41:36.976Z  ok    89ms  adb -s R5***99 shell ls /sdcard/Download 2>/dev/null | head -n 3
+2026-12-11T10:41:37.063Z  ok    87ms  adb -s R5***99 shell ls /sdcard/DCIM 2>/dev/null | head -n 3
+2026-12-11T10:41:37.145Z  ok    79ms  adb -s R5***99 shell command -v sha256sum
+2026-12-11T10:41:37.241Z  ok    92ms  adb -s R5***99 shell sha256sum '/sdcard/Download/SBI-KYC-Update.apk' '/sdcard/WhatsApp/Media/family-photo.jpg.apk' '/sdcard/.hidden/run.sh' '/sdcard/Download/old-app.apk' '/data/local/tmp/payload.apk' 2>/dev/null
+2026-12-11T10:41:37.332Z  ok    89ms  adb -s R5***99 shell sha256sum '/sdcard/DCIM/Camera/VID_2026.mp4' '/sdcard/WhatsApp/Media/WhatsApp Video/VID_2026.mp4' '/sdcard/Download/VID_2026 (1).mp4' '/storage/1234-ABCD/Backup/birthday-final.mp4' '/sdcard/DCIM/शादी-वीडियो.mp4' '/sdcard/Download/शादी-वीडियो (1).mp4' '/sdcard/Download/how to install app.mp4' '/sdcard/DCIM/Camera/IMG_1001.jpg' '/sdcard/Pictures/IMG_1001.jpg' '/storage/1234-ABCD/DCIM/IMG_1001 (1).jpg' '/sdcard/DCIM/Camera/IMG_1002.jpg' '/sdcard/Movies/movie [1080p].mkv' '/sdcard/Documents/report-a.pdf' '/sdcard/Documents/report-b.pdf' 2>/dev/null
+2026-12-11T10:41:37.421Z  ok    83ms  adb -s R5***99 shell tail -c +1 '/sdcard/DCIM/Camera/VID_2026.mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +8388609 '/sdcard/DCIM/Camera/VID_2026.mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +16777217 '/sdcard/DCIM/Camera/VID_2026.mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +25165825 '/sdcard/DCIM/Camera/VID_2026.mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +33554433 '/sdcard/DCIM/Camera/VID_2026.mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +41943041 '/sdcard/DCIM/Camera/VID_2026.mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +50331649 '/sdcard/DCIM/Camera/VID_2026.mp4' 2>/dev/null | head -c 65536 | sha256sum
+2026-12-11T10:41:37.507Z  ok    85ms  adb -s R5***99 shell tail -c +1 '/sdcard/WhatsApp/Media/WhatsApp Video/VID_2026.mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +8388609 '/sdcard/WhatsApp/Media/WhatsApp Video/VID_2026.mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +16777217 '/sdcard/WhatsApp/Media/WhatsApp Video/VID_2026.mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +25165825 '/sdcard/WhatsApp/Media/WhatsApp Video/VID_2026.mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +33554433 '/sdcard/WhatsApp/Media/WhatsApp Video/VID_2026.mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +41943041 '/sdcard/WhatsApp/Media/WhatsApp Video/VID_2026.mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +50331649 '/sdcard/WhatsApp/Media/WhatsApp Video/VID_2026.mp4' 2>/dev/null | head -c 65536 | sha256sum
+2026-12-11T10:41:37.591Z  ok    84ms  adb -s R5***99 shell tail -c +1 '/sdcard/Download/VID_2026 (1).mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +8388609 '/sdcard/Download/VID_2026 (1).mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +16777217 '/sdcard/Download/VID_2026 (1).mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +25165825 '/sdcard/Download/VID_2026 (1).mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +33554433 '/sdcard/Download/VID_2026 (1).mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +41943041 '/sdcard/Download/VID_2026 (1).mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +50331649 '/sdcard/Download/VID_2026 (1).mp4' 2>/dev/null | head -c 65536 | sha256sum
+2026-12-11T10:41:37.673Z  ok    82ms  adb -s R5***99 shell tail -c +1 '/storage/1234-ABCD/Backup/birthday-final.mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +8388609 '/storage/1234-ABCD/Backup/birthday-final.mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +16777217 '/storage/1234-ABCD/Backup/birthday-final.mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +25165825 '/storage/1234-ABCD/Backup/birthday-final.mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +33554433 '/storage/1234-ABCD/Backup/birthday-final.mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +41943041 '/storage/1234-ABCD/Backup/birthday-final.mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +50331649 '/storage/1234-ABCD/Backup/birthday-final.mp4' 2>/dev/null | head -c 65536 | sha256sum
+2026-12-11T10:41:37.763Z  ok    90ms  adb -s R5***99 shell tail -c +1 '/sdcard/Movies/trip.mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +4194305 '/sdcard/Movies/trip.mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +8388609 '/sdcard/Movies/trip.mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +12582913 '/sdcard/Movies/trip.mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +16777217 '/sdcard/Movies/trip.mp4' 2>/dev/null | head -c 65536 | sha256sum
+2026-12-11T10:41:37.860Z  ok    96ms  adb -s R5***99 shell tail -c +1 '/sdcard/Download/trip-trimmed.mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +4194305 '/sdcard/Download/trip-trimmed.mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +8388609 '/sdcard/Download/trip-trimmed.mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +12582913 '/sdcard/Download/trip-trimmed.mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +16777217 '/sdcard/Download/trip-trimmed.mp4' 2>/dev/null | head -c 65536 | sha256sum
+2026-12-11T10:41:37.950Z  ok    90ms  adb -s R5***99 shell tail -c +1 '/data/local/tmp/payload.apk' 2>/dev/null | head -c 65536 | sha256sum; tail -c +1048577 '/data/local/tmp/payload.apk' 2>/dev/null | head -c 65536 | sha256sum; tail -c +2097153 '/data/local/tmp/payload.apk' 2>/dev/null | head -c 65536 | sha256sum; tail -c +3145729 '/data/local/tmp/payload.apk' 2>/dev/null | head -c 65536 | sha256sum; tail -c +4194305 '/data/local/tmp/payload.apk' 2>/dev/null | head -c 65536 | sha256sum; tail -c +5242881 '/data/local/tmp/payload.apk' 2>/dev/null | head -c 65536 | sha256sum; tail -c +6291457 '/data/local/tmp/payload.apk' 2>/dev/null | head -c 65536 | sha256sum
+2026-12-11T10:41:38.041Z  ok    91ms  adb -s R5***99 shell tail -c +1 '/sdcard/WhatsApp/Media/family-photo.jpg.apk' 2>/dev/null | head -c 65536 | sha256sum; tail -c +1048577 '/sdcard/WhatsApp/Media/family-photo.jpg.apk' 2>/dev/null | head -c 65536 | sha256sum; tail -c +2097153 '/sdcard/WhatsApp/Media/family-photo.jpg.apk' 2>/dev/null | head -c 65536 | sha256sum; tail -c +3145729 '/sdcard/WhatsApp/Media/family-photo.jpg.apk' 2>/dev/null | head -c 65536 | sha256sum; tail -c +4194305 '/sdcard/WhatsApp/Media/family-photo.jpg.apk' 2>/dev/null | head -c 65536 | sha256sum; tail -c +5242881 '/sdcard/WhatsApp/Media/family-photo.jpg.apk' 2>/dev/null | head -c 65536 | sha256sum
+2026-12-11T10:41:38.125Z  ok    84ms  adb -s R5***99 shell tail -c +1 '/sdcard/DCIM/शादी-वीडियो.mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +524289 '/sdcard/DCIM/शादी-वीडियो.mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +1048577 '/sdcard/DCIM/शादी-वीडियो.mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +1572865 '/sdcard/DCIM/शादी-वीडियो.mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +2097153 '/sdcard/DCIM/शादी-वीडियो.mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +2621441 '/sdcard/DCIM/शादी-वीडियो.mp4' 2>/dev/null | head -c 65536 | sha256sum
+2026-12-11T10:41:38.213Z  ok    88ms  adb -s R5***99 shell tail -c +1 '/sdcard/Download/शादी-वीडियो (1).mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +524289 '/sdcard/Download/शादी-वीडियो (1).mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +1048577 '/sdcard/Download/शादी-वीडियो (1).mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +1572865 '/sdcard/Download/शादी-वीडियो (1).mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +2097153 '/sdcard/Download/शादी-वीडियो (1).mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +2621441 '/sdcard/Download/शादी-वीडियो (1).mp4' 2>/dev/null | head -c 65536 | sha256sum
+2026-12-11T10:41:38.305Z  ok    91ms  adb -s R5***99 shell tail -c +1 '/sdcard/Download/how to install app.mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +524289 '/sdcard/Download/how to install app.mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +1048577 '/sdcard/Download/how to install app.mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +1572865 '/sdcard/Download/how to install app.mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +2097153 '/sdcard/Download/how to install app.mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +2621441 '/sdcard/Download/how to install app.mp4' 2>/dev/null | head -c 65536 | sha256sum
+2026-12-11T10:41:38.390Z  ok    85ms  adb -s R5***99 shell tail -c +1 '/sdcard/Download/bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-file.mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +524289 '/sdcard/Download/bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-file.mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +1048577 '/sdcard/Download/bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-file.mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +1572865 '/sdcard/Download/bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-file.mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +2097153 '/sdcard/Download/bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-file.mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +2621441 '/sdcard/Download/bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-file.mp4' 2>/dev/null | head -c 65536 | sha256sum
+2026-12-11T10:41:38.482Z  ok    92ms  adb -s R5***99 shell tail -c +1 '/sdcard/DCIM/Camera/IMG_1001.jpg' 2>/dev/null | head -c 65536 | sha256sum; tail -c +524289 '/sdcard/DCIM/Camera/IMG_1001.jpg' 2>/dev/null | head -c 65536 | sha256sum; tail -c +1048577 '/sdcard/DCIM/Camera/IMG_1001.jpg' 2>/dev/null | head -c 65536 | sha256sum; tail -c +1572865 '/sdcard/DCIM/Camera/IMG_1001.jpg' 2>/dev/null | head -c 65536 | sha256sum; tail -c +2097153 '/sdcard/DCIM/Camera/IMG_1001.jpg' 2>/dev/null | head -c 65536 | sha256sum
+2026-12-11T10:41:38.571Z  ok    89ms  adb -s R5***99 shell tail -c +1 '/sdcard/Pictures/IMG_1001.jpg' 2>/dev/null | head -c 65536 | sha256sum; tail -c +524289 '/sdcard/Pictures/IMG_1001.jpg' 2>/dev/null | head -c 65536 | sha256sum; tail -c +1048577 '/sdcard/Pictures/IMG_1001.jpg' 2>/dev/null | head -c 65536 | sha256sum; tail -c +1572865 '/sdcard/Pictures/IMG_1001.jpg' 2>/dev/null | head -c 65536 | sha256sum; tail -c +2097153 '/sdcard/Pictures/IMG_1001.jpg' 2>/dev/null | head -c 65536 | sha256sum
+2026-12-11T10:41:38.656Z  ok    85ms  adb -s R5***99 shell tail -c +1 '/storage/1234-ABCD/DCIM/IMG_1001 (1).jpg' 2>/dev/null | head -c 65536 | sha256sum; tail -c +524289 '/storage/1234-ABCD/DCIM/IMG_1001 (1).jpg' 2>/dev/null | head -c 65536 | sha256sum; tail -c +1048577 '/storage/1234-ABCD/DCIM/IMG_1001 (1).jpg' 2>/dev/null | head -c 65536 | sha256sum; tail -c +1572865 '/storage/1234-ABCD/DCIM/IMG_1001 (1).jpg' 2>/dev/null | head -c 65536 | sha256sum; tail -c +2097153 '/storage/1234-ABCD/DCIM/IMG_1001 (1).jpg' 2>/dev/null | head -c 65536 | sha256sum
+2026-12-11T10:41:38.747Z  ok    91ms  adb -s R5***99 shell tail -c +1 '/sdcard/Documents/report-a.pdf' 2>/dev/null | head -c 65536 | sha256sum; tail -c +262145 '/sdcard/Documents/report-a.pdf' 2>/dev/null | head -c 65536 | sha256sum; tail -c +524289 '/sdcard/Documents/report-a.pdf' 2>/dev/null | head -c 65536 | sha256sum; tail -c +786433 '/sdcard/Documents/report-a.pdf' 2>/dev/null | head -c 65536 | sha256sum
+2026-12-11T10:41:38.837Z  ok    90ms  adb -s R5***99 shell tail -c +1 '/sdcard/Documents/report-b.pdf' 2>/dev/null | head -c 65536 | sha256sum; tail -c +262145 '/sdcard/Documents/report-b.pdf' 2>/dev/null | head -c 65536 | sha256sum; tail -c +524289 '/sdcard/Documents/report-b.pdf' 2>/dev/null | head -c 65536 | sha256sum; tail -c +786433 '/sdcard/Documents/report-b.pdf' 2>/dev/null | head -c 65536 | sha256sum
+2026-12-11T10:41:38.930Z  ok    93ms  adb -s R5***99 shell tail -c +1 '/storage/emulated/10/Download/work-notes.pdf' 2>/dev/null | head -c 65536 | sha256sum; tail -c +262145 '/storage/emulated/10/Download/work-notes.pdf' 2>/dev/null | head -c 65536 | sha256sum; tail -c +524289 '/storage/emulated/10/Download/work-notes.pdf' 2>/dev/null | head -c 65536 | sha256sum; tail -c +786433 '/storage/emulated/10/Download/work-notes.pdf' 2>/dev/null | head -c 65536 | sha256sum
+2026-12-11T10:41:39.010Z  ok    80ms  adb -s R5***99 shell tail -c +1 '/sdcard/Download/Invoice (1).pdf' 2>/dev/null | head -c 65536 | sha256sum; tail -c +262145 '/sdcard/Download/Invoice (1).pdf' 2>/dev/null | head -c 65536 | sha256sum; tail -c +524289 '/sdcard/Download/Invoice (1).pdf' 2>/dev/null | head -c 65536 | sha256sum; tail -c +786433 '/sdcard/Download/Invoice (1).pdf' 2>/dev/null | head -c 65536 | sha256sum
+2026-12-11T10:41:39.099Z  ok    89ms  adb -s R5***99 shell tail -c +1 '/sdcard/Documents/Invoice.pdf' 2>/dev/null | head -c 65536 | sha256sum; tail -c +262145 '/sdcard/Documents/Invoice.pdf' 2>/dev/null | head -c 65536 | sha256sum; tail -c +524289 '/sdcard/Documents/Invoice.pdf' 2>/dev/null | head -c 65536 | sha256sum; tail -c +786433 '/sdcard/Documents/Invoice.pdf' 2>/dev/null | head -c 65536 | sha256sum
+2026-12-11T10:41:39.187Z  ok    87ms  adb -s R5***99 shell tail -c +1 '/sdcard/Documents/aadhaar-notes.pdf' 2>/dev/null | head -c 65536 | sha256sum; tail -c +262145 '/sdcard/Documents/aadhaar-notes.pdf' 2>/dev/null | head -c 65536 | sha256sum; tail -c +524289 '/sdcard/Documents/aadhaar-notes.pdf' 2>/dev/null | head -c 65536 | sha256sum
+2026-12-11T10:41:39.279Z  ok    92ms  adb -s R5***99 shell tail -c +1 '/sdcard/Documents/contract-finl.pdf' 2>/dev/null | head -c 65536 | sha256sum; tail -c +262145 '/sdcard/Documents/contract-finl.pdf' 2>/dev/null | head -c 65536 | sha256sum; tail -c +524289 '/sdcard/Documents/contract-finl.pdf' 2>/dev/null | head -c 65536 | sha256sum
+2026-12-11T10:41:39.363Z  ok    84ms  adb -s R5***99 shell tail -c +1 '/sdcard/Documents/contract-final.pdf' 2>/dev/null | head -c 65536 | sha256sum; tail -c +262145 '/sdcard/Documents/contract-final.pdf' 2>/dev/null | head -c 65536 | sha256sum; tail -c +524289 '/sdcard/Documents/contract-final.pdf' 2>/dev/null | head -c 65536 | sha256sum
+2026-12-11T10:41:39.457Z  ok    92ms  adb -s R5***99 shell dumpsys activity activities
+2026-12-11T10:41:39.543Z  ok    86ms  adb -s R5***99 shell dumpsys activity services
+2026-12-11T10:41:39.630Z  FAIL  86ms  adb -s R5***99 shell ps -A -o PID,ELAPSED,NAME   (sh: ps: not found)
+2026-12-11T10:41:39.717Z  ok    86ms  adb -s R5***99 shell ps -A -o PID,ETIME,NAME
+2026-12-11T10:41:39.809Z  ok    91ms  adb -s R5***99 shell dumpsys power
+2026-12-11T10:41:39.895Z  ok    86ms  adb -s R5***99 shell dumpsys jobscheduler
+2026-12-11T10:41:39.979Z  ok    84ms  adb -s R5***99 shell dumpsys alarm
+2026-12-11T10:41:40.062Z  ok    83ms  adb -s R5***99 shell dumpsys usagestats
+2026-12-11T10:41:40.145Z  ok    82ms  adb -s R5***99 shell dumpsys cpuinfo
+2026-12-11T10:41:40.232Z  ok    86ms  adb -s R5***99 shell dumpsys meminfo
+2026-12-11T10:41:40.318Z  ok    86ms  adb -s R5***99 shell dumpsys diskstats
+2026-12-11T10:41:40.418Z  ok    100ms  adb -s R5***99 shell dumpsys netstats
+2026-12-11T10:41:40.504Z  ok    86ms  adb -s R5***99 shell settings get system screen_brightness
+2026-12-11T10:41:40.586Z  ok    81ms  adb -s R5***99 shell dumpsys batterystats --charged
+2026-12-11T10:41:40.667Z  ok    79ms  adb -s R5***99 shell ss -tuln
+2026-12-11T10:41:40.749Z  FAIL  81ms  adb -s R5***99 shell ls /data/anr   (/data/anr: Permission denied)

@@ -1,0 +1,4 @@
+#!/bin/sh
+# Purana naam (Phone Inspector zamana) — ab ye Droid Scanner hai.
+# Ye file sirf isliye hai ki purani aadat/command ab bhi chal jaye.
+exec "$(dirname "$0")/droid-scanner" "$@"

@@ -1,0 +1,2630 @@
+{
+  "tool": "Droid Scanner",
+  "version": "2.0.0",
+  "generatedAt": "2026-12-11T10:41:40.750Z",
+  "mode": "deep",
+  "sectionsRun": [
+    "identity",
+    "hardware",
+    "apps",
+    "security",
+    "files",
+    "duplicates",
+    "activity",
+    "runtime"
+  ],
+  "readOnly": true,
+  "offline": true,
+  "device": {
+    "serial": "R5***99",
+    "model": "SM-S918B"
+  },
+  "verdict": "HIGH RISK",
+  "verdictLine": "Critical cheez mili hai. Neeche ke critical findings pehle theek karo, tab tak banking/UPI is phone par mat karo.",
+  "overallScore": 45,
+  "categoryScores": {
+    "Device": 88,
+    "Hardware": 100,
+    "Apps & malware": 57,
+    "System security": 47,
+    "Files": 57,
+    "Duplicates": 100,
+    "Background & battery": 88,
+    "Runtime & network": 75
+  },
+  "counts": {
+    "info": 6,
+    "high": 5,
+    "untested": 3,
+    "low": 5,
+    "critical": 4,
+    "medium": 3
+  },
+  "findings": [
+    {
+      "category": "Apps & malware",
+      "severity": "critical",
+      "title": "Risky app: com.sbi.kyc.update (risk 100/100)",
+      "evidence": "Play Store se nahi aaya (unknown / sideloaded (APK)); Accessibility service ON hai (screen padh sakta hai, taps kar sakta hai); Device admin hai (uninstall rok sakta hai, phone wipe/lock kar sakta hai); Notification listener hai (saari notifications/OTP padh sakta hai); \"Display over other apps\" allowed hai (nakli login screen dikha sakta hai); SMS/OTP padhne ki permission; SMS bhej sakta hai (paid SMS fraud); Doosre APK install kar sakta hai; Mic + precise location dono; Saari files ka full access; DEBUGGABLE build (release app me nahi hona chahiye); DANGER COMBO: Accessibility + SMS + Overlay — banking/UPI trojan ka classic pattern; Pichhle 3 din me sideload hua",
+      "fix": "Agar ye app tumne jaan-bujh kar nahi lagaya: pehle internet band karo, Settings > Accessibility / Device admin se iski power hatao, phir uninstall karo, phir doosre saaf phone/PC se bank + email password badlo. Banking apps ke liye bank ko inform karo."
+    },
+    {
+      "category": "System security",
+      "severity": "critical",
+      "title": "ADB over Wi-Fi/network ON hai (port 5555)",
+      "evidence": "Same Wi-Fi par koi bhi phone ka shell le sakta hai agar authorization mili hui hai.",
+      "fix": "Developer options me \"Wireless debugging / ADB over network\" turant band karo, phone restart karo."
+    },
+    {
+      "category": "Files",
+      "severity": "critical",
+      "title": "1 double-extension file(s) (photo ke bhesh me executable)",
+      "evidence": "/sdcard/WhatsApp/Media/family-photo.jpg.apk",
+      "fix": "Inhe kholo mat. Phone ke file manager se delete karo; jisne bheja use block/report karo."
+    },
+    {
+      "category": "Runtime & network",
+      "severity": "critical",
+      "title": "Port 5555/tcp network par khula hai",
+      "evidence": "5555 = ADB over network. Same Wi-Fi wala phone ka shell le sakta hai.",
+      "fix": "Wireless debugging band karo, anjaan apps check karo, phone restart karke dubara scan karo."
+    },
+    {
+      "category": "Device",
+      "severity": "high",
+      "title": "Bootloader unlocked (verified boot: orange)",
+      "evidence": "Anyone with the phone in hand can flash modified software; many banking apps will refuse to run.",
+      "fix": "Agar tumne khud unlock nahi kiya, ye serious hai — data backup lo, stock firmware + bootloader lock kisi trusted service centre se karwao. Khud kiya tha to risk samajh ke rakho."
+    },
+    {
+      "category": "Apps & malware",
+      "severity": "high",
+      "title": "Risky app: com.topjohnwu.magisk (risk 70/100)",
+      "evidence": "Play Store se nahi aaya (unknown / sideloaded (APK)); Doosre APK install kar sakta hai; Known indicator: root tool (Magisk)",
+      "fix": "Agar ye app tumne jaan-bujh kar nahi lagaya: pehle internet band karo, Settings > Accessibility / Device admin se iski power hatao, phir uninstall karo, phir doosre saaf phone/PC se bank + email password badlo. Banking apps ke liye bank ko inform karo."
+    },
+    {
+      "category": "System security",
+      "severity": "high",
+      "title": "1 user CA certificate(s) installed",
+      "evidence": "User CA = HTTPS traffic beech me padha ja sakta hai (mitm). Office/college ka ho sakta hai, ya malware ka.",
+      "fix": "Settings > Security > Encryption & credentials > User credentials dekho; anjaan certificate hatao."
+    },
+    {
+      "category": "System security",
+      "severity": "high",
+      "title": "Root ke nishaan mile: /system/bin/su, /data/adb/magisk",
+      "evidence": "Rooted phone par app sandbox todi ja sakti hai; banking apps aksar block karte hain.",
+      "fix": "Khud root nahi kiya tha to phone trusted nahi hai — stock firmware re-flash karwao."
+    },
+    {
+      "category": "Files",
+      "severity": "high",
+      "title": "1 scam-style APK/executable (KYC/bank/refund/remote-access naam)",
+      "evidence": "/sdcard/Download/SBI-KYC-Update.apk  sha256:2ae903ce035f9b51…",
+      "fix": "Bank/KYC kabhi APK nahi bhejta. Delete karo; install kiya tha to Apps section dekho aur bank password badlo."
+    },
+    {
+      "category": "Files",
+      "severity": "medium",
+      "title": "1 script/executable file(s) storage me",
+      "evidence": "/sdcard/.hidden/run.sh",
+      "fix": "Pehchante nahi ho to delete karo."
+    },
+    {
+      "category": "Background & battery",
+      "severity": "medium",
+      "title": "Ek app CPU kha raha hai: com.instagram.android (32%)",
+      "evidence": "Itna CPU lagataar = garam phone + tez battery drain; kabhi-kabhi mining/malware bhi.",
+      "fix": "App pehchante ho to update/restart karo; anjaan hai to uninstall karke dubara scan karo."
+    },
+    {
+      "category": "Background & battery",
+      "severity": "medium",
+      "title": "Wakelock 1 ghante se zyada se pakda hua: com.instagram.android",
+      "evidence": "com.instagram.android:VideoWakeLock — 2 ghante 15 min",
+      "fix": "Us app ki battery setting Restricted karo ya uninstall karo; phone restart se temporary saaf ho jata hai."
+    },
+    {
+      "category": "Apps & malware",
+      "severity": "low",
+      "title": "2 user profiles on this phone",
+      "evidence": "0:Owner, 10:Work profile — work profile / cloned apps / doosra user ho sakta hai. Doosre profile ke apps ADB se poore nahi dikhte.",
+      "fix": "Settings > Users / Work profile check karo; jo profile tumne nahi banaya, use hatao."
+    },
+    {
+      "category": "Apps & malware",
+      "severity": "low",
+      "title": "Risky app: com.free.vpn.proxy (risk 25/100)",
+      "evidence": "Play Store se nahi aaya (manual APK install); Disabled/hidden state me hai",
+      "fix": "App pehchante ho aur kaam ka hai to theek; nahi pehchante to uninstall karo. Permissions Settings > Apps me kam karo."
+    },
+    {
+      "category": "Apps & malware",
+      "severity": "low",
+      "title": "3 app(s) Play Store ke bahar se aaye",
+      "evidence": "com.sbi.kyc.update, com.topjohnwu.magisk, com.free.vpn.proxy",
+      "fix": "Har sideloaded app ko pehchano. WhatsApp/Telegram/browser se aaya APK jo bank/KYC/update bolta ho — turant hatao."
+    },
+    {
+      "category": "System security",
+      "severity": "low",
+      "title": "USB debugging ON hai (is scan ke liye chahiye tha)",
+      "evidence": "Scan ke baad band karna best hai — public charging / unknown PC risk khatam.",
+      "fix": "Scan khatam hone ke baad: Settings > Developer options > USB debugging OFF. \"Revoke USB debugging authorizations\" bhi dabao."
+    },
+    {
+      "category": "System security",
+      "severity": "low",
+      "title": "VPN abhi active hai",
+      "evidence": "Saara traffic VPN provider se ja raha hai.",
+      "fix": "Apna bharosemand VPN hai to theek; free anjaan VPN banking ke time band rakho."
+    },
+    {
+      "category": "Device",
+      "severity": "info",
+      "title": "Security patch is recent (2026-11-11)",
+      "evidence": "",
+      "fix": ""
+    },
+    {
+      "category": "Device",
+      "severity": "info",
+      "title": "SELinux: Enforcing",
+      "evidence": "",
+      "fix": ""
+    },
+    {
+      "category": "Duplicates",
+      "severity": "info",
+      "title": "3 confirmed duplicate group(s) — 157 MB waste ho raha hai",
+      "evidence": "VID_2026.mp4 / VID_2026 (1).mp4 / birthday-final.mp4 × 4 (50.0 MB each, waste 150 MB)\nIMG_1001.jpg / IMG_1001 (1).jpg × 3 (2.3 MB each, waste 4.6 MB)\nशादी-वीडियो.mp4 / शादी-वीडियो (1).mp4 × 2 (2.9 MB each, waste 2.9 MB)",
+      "fix": "Report ke Duplicates section me har group ke saare path hain. Tool delete nahi karega — khud decide karke phone se hatao."
+    },
+    {
+      "category": "Duplicates",
+      "severity": "info",
+      "title": "5 similar-naam group(s) (content same/alag report me label hai)",
+      "evidence": "VID_2026.mp4 / VID_2026 (1).mp4 — Content BILKUL SAME hai (confirmed duplicate)\nIMG_1001.jpg / IMG_1001 (1).jpg — Content BILKUL SAME hai (confirmed duplicate)\nreport-a.pdf / report-b.pdf — Naam similar hai lekin content ALAG hai\nInvoice.pdf / Invoice (1).pdf — Naam similar hai lekin content ALAG hai\ncontract-final.pdf / contract-finl.pdf — Naam similar hai lekin content ALAG hai",
+      "fix": "Jahan \"content ALAG\" likha hai wahan bina khole delete mat karna — naam same hone ka matlab file same nahi."
+    },
+    {
+      "category": "Duplicates",
+      "severity": "info",
+      "title": "1 similar-content jodi(yan) — trim/edit ki hui copies lagti hain",
+      "evidence": "80% same: /sdcard/Download/trip-trimmed.mp4  ~  /sdcard/Movies/trip.mp4",
+      "fix": "Ye exact duplicate NAHI hain. Dono khol kar khud verify karo, phir jo nahi chahiye use hatao."
+    },
+    {
+      "category": "Background & battery",
+      "severity": "info",
+      "title": "Battery drain ki main wajah: com.instagram.android",
+      "evidence": "1. com.instagram.android — Android ka estimate: ~820 mAh khaya ( cpu=520 wifi=140 screen=160 ); abhi CPU ka 32% le raha hai; wakelock pakda hua hai (com.instagram.android:VideoWakeLock, 2 ghante 15 min se) — phone deep-sleep nahi ja pata; background service 9 ghante 30 min se chal rahi hai (.push.PushService); screen par sabse zyada time: 5 ghante 30 min; 14 background jobs schedule kiye hue hain\n2. com.sbi.kyc.update — Android ka estimate: ~260 mAh khaya ( cpu=180 gps=50 wifi=30 ); abhi CPU ka 8% le raha hai; wakelock pakda hua hai (com.sbi.kyc.update:Sync, 1 ghante 40 min se) — phone deep-sleep nahi ja pata; background service 7 ghante 15 min se chal rahi hai (.SyncService)\n3. com.whatsapp — Android ka estimate: ~310 mAh khaya ( cpu=140 wifi=90 ); abhi CPU ka 5% le raha hai; background service 2 din 4 ghante se chal rahi hai (.messaging.MessageService); screen par sabse zyada time: 3 ghante 0 min\n4. com.google.android.youtube — Android ka estimate: ~190 mAh khaya ( cpu=90 screen=100 ); screen par sabse zyada time: 2 ghante 0 min",
+      "fix": "Settings > Apps > ye app > Battery > \"Restricted\" karo. Kaam ka nahi hai to uninstall. Social/video app hai to background data + notifications kam karo, aur app update karo (purane version me drain bugs hote hain)."
+    },
+    {
+      "category": "Hardware",
+      "severity": "untested",
+      "title": "Physical hardware tests (camera photo, mic, speaker, touch areas, buttons, vibration, charging speed)",
+      "evidence": "Reason: USB/ADB se sirf ye pata chalta hai ki hardware system ko dikh raha hai aur respond kar raha hai. Asli physical test ke liye phone haath me lekar test karna padega (camera se photo, voice note, touch drawing) — ye tool jhootha \"pass\" nahi dega",
+      "fix": ""
+    },
+    {
+      "category": "Files",
+      "severity": "untested",
+      "title": "App-private data (/data/data)",
+      "evidence": "Reason: Bina root ke Android kisi ko bhi ye nahi padhne deta — ye security feature hai. Phone pehle se rooted hai to --root se sirf path/size dikh sakta hai; ye tool root/exploit use nahi karta. Poora sach Access section me hai",
+      "fix": ""
+    },
+    {
+      "category": "Runtime & network",
+      "severity": "untested",
+      "title": "Crash/ANR history",
+      "evidence": "Reason: Android /data/anr ko ADB se padhne nahi deta (normal hai)",
+      "fix": ""
+    }
+  ],
+  "caps": [],
+  "sections": {
+    "identity": {
+      "brand": "samsung",
+      "manufacturer": "samsung",
+      "model": "SM-S918B",
+      "deviceCodename": "dm3q",
+      "androidVersion": "14",
+      "apiLevel": "34",
+      "securityPatch": "2026-11-11",
+      "buildId": "UP1A.231005.007",
+      "fingerprint": "samsung/dm3q/dm3q:14/UP1A.231005.007/S918B:user/release-keys",
+      "buildType": "user",
+      "buildTags": "release-keys",
+      "abi": "arm64-v8a",
+      "abiList": "arm64-v8a,armeabi-v7a,armeabi",
+      "soc": "SM8550",
+      "socManufacturer": "QTI",
+      "bootloader": "S918BXXU1",
+      "baseband": "",
+      "verifiedBootState": "orange",
+      "vbmetaDeviceState": "unlocked",
+      "flashLocked": "",
+      "encryption": "encrypted",
+      "encryptionType": "file",
+      "selinux": "Enforcing",
+      "uptimeHours": 120,
+      "serial": "R5***99",
+      "securityPatchAgeMonths": 1
+    },
+    "hardware": {
+      "detected": {
+        "cpu": true,
+        "ram": true,
+        "storage": true,
+        "battery": true,
+        "display": true,
+        "sensors": true,
+        "cameras": true,
+        "features": true,
+        "input": true,
+        "audioService": true,
+        "usb": true,
+        "sim": true
+      },
+      "note": "Detected/responding via Android system services. Physical tests (photo quality, mic, speaker, touch) need a person holding the phone — marked Untested, never faked.",
+      "cpu": {
+        "cores": 8,
+        "hardware": "Qualcomm Technologies, Inc SM8550",
+        "model": "ARMv8 Processor",
+        "soc": "SM8550",
+        "maxFreqMHz": 3360
+      },
+      "ram": {
+        "totalBytes": 11776000000,
+        "availableBytes": 4300800000,
+        "swapTotalBytes": 4096000000
+      },
+      "storage": [
+        {
+          "mount": "/data",
+          "totalBytes": 245760000000,
+          "usedBytes": 153600000000,
+          "freeBytes": 92160000000
+        },
+        {
+          "mount": "/system",
+          "totalBytes": 8192000000,
+          "usedBytes": 7168000000,
+          "freeBytes": 1024000000
+        },
+        {
+          "mount": "/vendor",
+          "totalBytes": 2048000000,
+          "usedBytes": 1536000000,
+          "freeBytes": 512000000
+        }
+      ],
+      "battery": {
+        "levelPercent": 64,
+        "health": "good",
+        "status": "charging",
+        "temperatureC": 43.5,
+        "voltageMV": 4123,
+        "acPowered": false,
+        "usbPowered": true,
+        "cycleCount": 412,
+        "technology": "Li-ion"
+      },
+      "display": {
+        "resolution": "1440x3088",
+        "densityDpi": 560,
+        "refreshHz": 120
+      },
+      "sensors": {
+        "count": 10,
+        "present": [
+          "accelerometer",
+          "gyroscope",
+          "magnetometer",
+          "proximity",
+          "light",
+          "gravity",
+          "rotation vector",
+          "step counter",
+          "pressure",
+          "significant motion"
+        ]
+      },
+      "cameras": {
+        "count": 4,
+        "ids": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "features": {
+        "nfc": true,
+        "fingerprint": true,
+        "faceUnlock": false,
+        "gps": true,
+        "bluetooth": true,
+        "bluetoothLE": true,
+        "wifi": true,
+        "wifi5GHz": false,
+        "telephony": true,
+        "irBlaster": false,
+        "touchscreen": true,
+        "cameraFlash": true,
+        "cameraFront": true,
+        "microphone": true,
+        "speaker": true,
+        "usbHost": true,
+        "barometer": true,
+        "compass": true,
+        "gyroscope": true,
+        "stepCounter": true,
+        "totalFeatures": 17,
+        "all": [
+          "android.hardware.nfc",
+          "android.hardware.fingerprint",
+          "android.hardware.location.gps",
+          "android.hardware.bluetooth",
+          "android.hardware.bluetooth_le",
+          "android.hardware.wifi",
+          "android.hardware.telephony",
+          "android.hardware.touchscreen",
+          "android.hardware.camera.flash",
+          "android.hardware.camera.front",
+          "android.hardware.microphone",
+          "android.hardware.audio.output",
+          "android.hardware.usb.host",
+          "android.hardware.sensor.gyroscope",
+          "android.hardware.sensor.compass",
+          "android.hardware.sensor.barometer",
+          "android.hardware.sensor.stepcounter"
+        ]
+      },
+      "inputDevices": [
+        "sec_touchscreen",
+        "gpio_keys",
+        "hall"
+      ],
+      "usb": {
+        "connected": true,
+        "configured": true,
+        "adbEnabled": true
+      },
+      "thermals": {
+        "sensors": 3,
+        "maxC": 52
+      },
+      "simState": "READY,READY",
+      "networkType": "LTE"
+    },
+    "apps": {
+      "note": "Heuristic scan (installer source + permission combos + known indicators). Ye antivirus guarantee NAHI hai — \"flagged\" matlab \"khud dekho\", proven virus nahi.",
+      "systemCount": 180,
+      "thirdPartyCount": 7,
+      "accessibilityServices": [
+        "com.sbi.kyc.update"
+      ],
+      "notificationListeners": [
+        "com.sbi.kyc.update"
+      ],
+      "defaultSmsApp": "com.google.android.apps.messaging",
+      "defaultInputMethod": "com.google.android.inputmethod.latin",
+      "unknownSourcesAllowed": false,
+      "playProtectVerifier": "enabled",
+      "deviceAdmins": [
+        "com.sbi.kyc.update"
+      ],
+      "users": [
+        {
+          "id": "0",
+          "name": "Owner"
+        },
+        {
+          "id": "10",
+          "name": "Work profile"
+        }
+      ],
+      "thirdParty": [
+        {
+          "name": "com.sbi.kyc.update",
+          "apkPath": "/data/app/com.sbi.kyc.update-1/base.apk",
+          "installer": null,
+          "permissions": [
+            "READ_SMS",
+            "RECEIVE_SMS",
+            "SEND_SMS",
+            "SYSTEM_ALERT_WINDOW",
+            "BIND_ACCESSIBILITY_SERVICE",
+            "BIND_NOTIFICATION_LISTENER_SERVICE",
+            "BIND_DEVICE_ADMIN",
+            "REQUEST_INSTALL_PACKAGES",
+            "RECORD_AUDIO",
+            "ACCESS_FINE_LOCATION",
+            "READ_CONTACTS",
+            "READ_CALL_LOG",
+            "MANAGE_EXTERNAL_STORAGE",
+            "RECEIVE_BOOT_COMPLETED"
+          ],
+          "grantedPermissions": [
+            "READ_SMS",
+            "RECEIVE_SMS",
+            "SEND_SMS",
+            "SYSTEM_ALERT_WINDOW",
+            "BIND_ACCESSIBILITY_SERVICE",
+            "BIND_NOTIFICATION_LISTENER_SERVICE",
+            "BIND_DEVICE_ADMIN",
+            "REQUEST_INSTALL_PACKAGES",
+            "RECORD_AUDIO",
+            "ACCESS_FINE_LOCATION",
+            "READ_CONTACTS",
+            "READ_CALL_LOG",
+            "MANAGE_EXTERNAL_STORAGE",
+            "RECEIVE_BOOT_COMPLETED"
+          ],
+          "flags": [
+            "HAS_CODE",
+            "ALLOW_CLEAR_USER_DATA",
+            "DEBUGGABLE"
+          ],
+          "firstInstallTime": "2026-12-08 10:00:00",
+          "lastUpdateTime": "2026-12-09 10:00:00",
+          "versionName": "1.2",
+          "uid": 10210,
+          "enabled": null,
+          "dangerousPermissions": [
+            "READ_SMS",
+            "RECEIVE_SMS",
+            "SEND_SMS",
+            "SYSTEM_ALERT_WINDOW",
+            "BIND_ACCESSIBILITY_SERVICE",
+            "BIND_NOTIFICATION_LISTENER_SERVICE",
+            "BIND_DEVICE_ADMIN",
+            "REQUEST_INSTALL_PACKAGES",
+            "RECORD_AUDIO",
+            "ACCESS_FINE_LOCATION",
+            "READ_CONTACTS",
+            "READ_CALL_LOG",
+            "MANAGE_EXTERNAL_STORAGE",
+            "RECEIVE_BOOT_COMPLETED"
+          ],
+          "disabled": false,
+          "sideloaded": true,
+          "installerLabel": "unknown / sideloaded (APK)",
+          "overlayGranted": true,
+          "installedDaysAgo": 3,
+          "riskScore": 100,
+          "riskReasons": [
+            "Play Store se nahi aaya (unknown / sideloaded (APK))",
+            "Accessibility service ON hai (screen padh sakta hai, taps kar sakta hai)",
+            "Device admin hai (uninstall rok sakta hai, phone wipe/lock kar sakta hai)",
+            "Notification listener hai (saari notifications/OTP padh sakta hai)",
+            "\"Display over other apps\" allowed hai (nakli login screen dikha sakta hai)",
+            "SMS/OTP padhne ki permission",
+            "SMS bhej sakta hai (paid SMS fraud)",
+            "Doosre APK install kar sakta hai",
+            "Mic + precise location dono",
+            "Saari files ka full access",
+            "DEBUGGABLE build (release app me nahi hona chahiye)",
+            "DANGER COMBO: Accessibility + SMS + Overlay — banking/UPI trojan ka classic pattern",
+            "Pichhle 3 din me sideload hua"
+          ],
+          "isAccessibility": true,
+          "isDeviceAdmin": true,
+          "isNotificationListener": true,
+          "status": "infected"
+        },
+        {
+          "name": "com.topjohnwu.magisk",
+          "apkPath": "/data/app/com.topjohnwu.magisk-1/base.apk",
+          "installer": null,
+          "permissions": [
+            "REQUEST_INSTALL_PACKAGES"
+          ],
+          "grantedPermissions": [
+            "REQUEST_INSTALL_PACKAGES"
+          ],
+          "flags": [
+            "HAS_CODE",
+            "ALLOW_CLEAR_USER_DATA"
+          ],
+          "firstInstallTime": "2026-09-12 10:00:00",
+          "lastUpdateTime": "2026-12-09 10:00:00",
+          "versionName": "27.0",
+          "uid": 10200,
+          "enabled": null,
+          "dangerousPermissions": [
+            "REQUEST_INSTALL_PACKAGES"
+          ],
+          "disabled": false,
+          "sideloaded": true,
+          "installerLabel": "unknown / sideloaded (APK)",
+          "overlayGranted": null,
+          "indicator": {
+            "re": {},
+            "kind": "root tool (Magisk)",
+            "severity": "high"
+          },
+          "installedDaysAgo": 90,
+          "riskScore": 70,
+          "riskReasons": [
+            "Play Store se nahi aaya (unknown / sideloaded (APK))",
+            "Doosre APK install kar sakta hai",
+            "Known indicator: root tool (Magisk)"
+          ],
+          "isAccessibility": false,
+          "isDeviceAdmin": false,
+          "isNotificationListener": false,
+          "status": "suspicious"
+        },
+        {
+          "name": "com.free.vpn.proxy",
+          "apkPath": "/data/app/com.free.vpn.proxy-1/base.apk",
+          "installer": "com.android.packageinstaller",
+          "permissions": [
+            "ACCESS_FINE_LOCATION",
+            "READ_PHONE_STATE",
+            "QUERY_ALL_PACKAGES"
+          ],
+          "grantedPermissions": [
+            "ACCESS_FINE_LOCATION",
+            "READ_PHONE_STATE",
+            "QUERY_ALL_PACKAGES"
+          ],
+          "flags": [
+            "HAS_CODE",
+            "ALLOW_CLEAR_USER_DATA"
+          ],
+          "firstInstallTime": "2026-11-21 10:00:00",
+          "lastUpdateTime": "2026-12-09 10:00:00",
+          "versionName": "3.1",
+          "uid": 10220,
+          "enabled": null,
+          "dangerousPermissions": [
+            "ACCESS_FINE_LOCATION",
+            "READ_PHONE_STATE",
+            "QUERY_ALL_PACKAGES"
+          ],
+          "disabled": true,
+          "sideloaded": true,
+          "installerLabel": "manual APK install",
+          "overlayGranted": null,
+          "installedDaysAgo": 20,
+          "riskScore": 25,
+          "riskReasons": [
+            "Play Store se nahi aaya (manual APK install)",
+            "Disabled/hidden state me hai"
+          ],
+          "isAccessibility": false,
+          "isDeviceAdmin": false,
+          "isNotificationListener": false,
+          "status": "suspicious"
+        },
+        {
+          "name": "com.whatsapp",
+          "apkPath": "/data/app/com.whatsapp-1/base.apk",
+          "installer": "com.android.vending",
+          "permissions": [
+            "CAMERA",
+            "RECORD_AUDIO",
+            "READ_CONTACTS",
+            "RECEIVE_BOOT_COMPLETED"
+          ],
+          "grantedPermissions": [
+            "CAMERA",
+            "RECORD_AUDIO",
+            "READ_CONTACTS",
+            "RECEIVE_BOOT_COMPLETED"
+          ],
+          "flags": [
+            "HAS_CODE",
+            "ALLOW_CLEAR_USER_DATA"
+          ],
+          "firstInstallTime": "2025-11-06 10:00:00",
+          "lastUpdateTime": "2026-12-09 10:00:00",
+          "versionName": "2.24.1",
+          "uid": 10123,
+          "enabled": null,
+          "dangerousPermissions": [
+            "CAMERA",
+            "RECORD_AUDIO",
+            "READ_CONTACTS",
+            "RECEIVE_BOOT_COMPLETED"
+          ],
+          "disabled": false,
+          "sideloaded": false,
+          "installerLabel": "com.android.vending",
+          "overlayGranted": null,
+          "installedDaysAgo": 400,
+          "riskScore": 0,
+          "riskReasons": [],
+          "isAccessibility": false,
+          "isDeviceAdmin": false,
+          "isNotificationListener": false,
+          "status": "secured"
+        },
+        {
+          "name": "com.instagram.android",
+          "apkPath": "/data/app/com.instagram.android-1/base.apk",
+          "installer": "com.android.vending",
+          "permissions": [
+            "CAMERA",
+            "ACCESS_FINE_LOCATION",
+            "READ_CONTACTS"
+          ],
+          "grantedPermissions": [
+            "CAMERA",
+            "ACCESS_FINE_LOCATION",
+            "READ_CONTACTS"
+          ],
+          "flags": [
+            "HAS_CODE",
+            "ALLOW_CLEAR_USER_DATA"
+          ],
+          "firstInstallTime": "2025-11-26 10:00:00",
+          "lastUpdateTime": "2026-12-09 10:00:00",
+          "versionName": "300.0",
+          "uid": 10145,
+          "enabled": null,
+          "dangerousPermissions": [
+            "CAMERA",
+            "ACCESS_FINE_LOCATION",
+            "READ_CONTACTS"
+          ],
+          "disabled": false,
+          "sideloaded": false,
+          "installerLabel": "com.android.vending",
+          "overlayGranted": null,
+          "installedDaysAgo": 380,
+          "riskScore": 0,
+          "riskReasons": [],
+          "isAccessibility": false,
+          "isDeviceAdmin": false,
+          "isNotificationListener": false,
+          "status": "secured"
+        },
+        {
+          "name": "com.google.android.youtube",
+          "apkPath": "/data/app/com.google.android.youtube-1/base.apk",
+          "installer": "com.android.vending",
+          "permissions": [
+            "RECORD_AUDIO"
+          ],
+          "grantedPermissions": [
+            "RECORD_AUDIO"
+          ],
+          "flags": [
+            "HAS_CODE",
+            "ALLOW_CLEAR_USER_DATA"
+          ],
+          "firstInstallTime": "2025-07-29 10:00:00",
+          "lastUpdateTime": "2026-12-09 10:00:00",
+          "versionName": "19.0",
+          "uid": 10130,
+          "enabled": null,
+          "dangerousPermissions": [
+            "RECORD_AUDIO"
+          ],
+          "disabled": false,
+          "sideloaded": false,
+          "installerLabel": "com.android.vending",
+          "overlayGranted": null,
+          "installedDaysAgo": 500,
+          "riskScore": 0,
+          "riskReasons": [],
+          "isAccessibility": false,
+          "isDeviceAdmin": false,
+          "isNotificationListener": false,
+          "status": "secured"
+        },
+        {
+          "name": "com.spotify.music",
+          "apkPath": "/data/app/com.spotify.music-1/base.apk",
+          "installer": "com.android.vending",
+          "permissions": [
+            "RECORD_AUDIO"
+          ],
+          "grantedPermissions": [
+            "RECORD_AUDIO"
+          ],
+          "flags": [
+            "HAS_CODE",
+            "ALLOW_CLEAR_USER_DATA"
+          ],
+          "firstInstallTime": "2026-05-25 10:00:00",
+          "lastUpdateTime": "2026-12-09 10:00:00",
+          "versionName": "8.9",
+          "uid": 10160,
+          "enabled": null,
+          "dangerousPermissions": [
+            "RECORD_AUDIO"
+          ],
+          "disabled": false,
+          "sideloaded": false,
+          "installerLabel": "com.android.vending",
+          "overlayGranted": null,
+          "installedDaysAgo": 200,
+          "riskScore": 0,
+          "riskReasons": [],
+          "isAccessibility": false,
+          "isDeviceAdmin": false,
+          "isNotificationListener": false,
+          "status": "secured"
+        }
+      ],
+      "sideloadedCount": 3,
+      "recentlyInstalled": [
+        {
+          "name": "com.sbi.kyc.update",
+          "daysAgo": 3,
+          "installer": "unknown / sideloaded (APK)"
+        }
+      ],
+      "flagged": [
+        {
+          "name": "com.sbi.kyc.update",
+          "apkPath": "/data/app/com.sbi.kyc.update-1/base.apk",
+          "installer": null,
+          "permissions": [
+            "READ_SMS",
+            "RECEIVE_SMS",
+            "SEND_SMS",
+            "SYSTEM_ALERT_WINDOW",
+            "BIND_ACCESSIBILITY_SERVICE",
+            "BIND_NOTIFICATION_LISTENER_SERVICE",
+            "BIND_DEVICE_ADMIN",
+            "REQUEST_INSTALL_PACKAGES",
+            "RECORD_AUDIO",
+            "ACCESS_FINE_LOCATION",
+            "READ_CONTACTS",
+            "READ_CALL_LOG",
+            "MANAGE_EXTERNAL_STORAGE",
+            "RECEIVE_BOOT_COMPLETED"
+          ],
+          "grantedPermissions": [
+            "READ_SMS",
+            "RECEIVE_SMS",
+            "SEND_SMS",
+            "SYSTEM_ALERT_WINDOW",
+            "BIND_ACCESSIBILITY_SERVICE",
+            "BIND_NOTIFICATION_LISTENER_SERVICE",
+            "BIND_DEVICE_ADMIN",
+            "REQUEST_INSTALL_PACKAGES",
+            "RECORD_AUDIO",
+            "ACCESS_FINE_LOCATION",
+            "READ_CONTACTS",
+            "READ_CALL_LOG",
+            "MANAGE_EXTERNAL_STORAGE",
+            "RECEIVE_BOOT_COMPLETED"
+          ],
+          "flags": [
+            "HAS_CODE",
+            "ALLOW_CLEAR_USER_DATA",
+            "DEBUGGABLE"
+          ],
+          "firstInstallTime": "2026-12-08 10:00:00",
+          "lastUpdateTime": "2026-12-09 10:00:00",
+          "versionName": "1.2",
+          "uid": 10210,
+          "enabled": null,
+          "dangerousPermissions": [
+            "READ_SMS",
+            "RECEIVE_SMS",
+            "SEND_SMS",
+            "SYSTEM_ALERT_WINDOW",
+            "BIND_ACCESSIBILITY_SERVICE",
+            "BIND_NOTIFICATION_LISTENER_SERVICE",
+            "BIND_DEVICE_ADMIN",
+            "REQUEST_INSTALL_PACKAGES",
+            "RECORD_AUDIO",
+            "ACCESS_FINE_LOCATION",
+            "READ_CONTACTS",
+            "READ_CALL_LOG",
+            "MANAGE_EXTERNAL_STORAGE",
+            "RECEIVE_BOOT_COMPLETED"
+          ],
+          "disabled": false,
+          "sideloaded": true,
+          "installerLabel": "unknown / sideloaded (APK)",
+          "overlayGranted": true,
+          "installedDaysAgo": 3,
+          "riskScore": 100,
+          "riskReasons": [
+            "Play Store se nahi aaya (unknown / sideloaded (APK))",
+            "Accessibility service ON hai (screen padh sakta hai, taps kar sakta hai)",
+            "Device admin hai (uninstall rok sakta hai, phone wipe/lock kar sakta hai)",
+            "Notification listener hai (saari notifications/OTP padh sakta hai)",
+            "\"Display over other apps\" allowed hai (nakli login screen dikha sakta hai)",
+            "SMS/OTP padhne ki permission",
+            "SMS bhej sakta hai (paid SMS fraud)",
+            "Doosre APK install kar sakta hai",
+            "Mic + precise location dono",
+            "Saari files ka full access",
+            "DEBUGGABLE build (release app me nahi hona chahiye)",
+            "DANGER COMBO: Accessibility + SMS + Overlay — banking/UPI trojan ka classic pattern",
+            "Pichhle 3 din me sideload hua"
+          ],
+          "isAccessibility": true,
+          "isDeviceAdmin": true,
+          "isNotificationListener": true,
+          "status": "infected"
+        },
+        {
+          "name": "com.topjohnwu.magisk",
+          "apkPath": "/data/app/com.topjohnwu.magisk-1/base.apk",
+          "installer": null,
+          "permissions": [
+            "REQUEST_INSTALL_PACKAGES"
+          ],
+          "grantedPermissions": [
+            "REQUEST_INSTALL_PACKAGES"
+          ],
+          "flags": [
+            "HAS_CODE",
+            "ALLOW_CLEAR_USER_DATA"
+          ],
+          "firstInstallTime": "2026-09-12 10:00:00",
+          "lastUpdateTime": "2026-12-09 10:00:00",
+          "versionName": "27.0",
+          "uid": 10200,
+          "enabled": null,
+          "dangerousPermissions": [
+            "REQUEST_INSTALL_PACKAGES"
+          ],
+          "disabled": false,
+          "sideloaded": true,
+          "installerLabel": "unknown / sideloaded (APK)",
+          "overlayGranted": null,
+          "indicator": {
+            "re": {},
+            "kind": "root tool (Magisk)",
+            "severity": "high"
+          },
+          "installedDaysAgo": 90,
+          "riskScore": 70,
+          "riskReasons": [
+            "Play Store se nahi aaya (unknown / sideloaded (APK))",
+            "Doosre APK install kar sakta hai",
+            "Known indicator: root tool (Magisk)"
+          ],
+          "isAccessibility": false,
+          "isDeviceAdmin": false,
+          "isNotificationListener": false,
+          "status": "suspicious"
+        },
+        {
+          "name": "com.free.vpn.proxy",
+          "apkPath": "/data/app/com.free.vpn.proxy-1/base.apk",
+          "installer": "com.android.packageinstaller",
+          "permissions": [
+            "ACCESS_FINE_LOCATION",
+            "READ_PHONE_STATE",
+            "QUERY_ALL_PACKAGES"
+          ],
+          "grantedPermissions": [
+            "ACCESS_FINE_LOCATION",
+            "READ_PHONE_STATE",
+            "QUERY_ALL_PACKAGES"
+          ],
+          "flags": [
+            "HAS_CODE",
+            "ALLOW_CLEAR_USER_DATA"
+          ],
+          "firstInstallTime": "2026-11-21 10:00:00",
+          "lastUpdateTime": "2026-12-09 10:00:00",
+          "versionName": "3.1",
+          "uid": 10220,
+          "enabled": null,
+          "dangerousPermissions": [
+            "ACCESS_FINE_LOCATION",
+            "READ_PHONE_STATE",
+            "QUERY_ALL_PACKAGES"
+          ],
+          "disabled": true,
+          "sideloaded": true,
+          "installerLabel": "manual APK install",
+          "overlayGranted": null,
+          "installedDaysAgo": 20,
+          "riskScore": 25,
+          "riskReasons": [
+            "Play Store se nahi aaya (manual APK install)",
+            "Disabled/hidden state me hai"
+          ],
+          "isAccessibility": false,
+          "isDeviceAdmin": false,
+          "isNotificationListener": false,
+          "status": "suspicious"
+        }
+      ],
+      "statusCounts": {
+        "secured": 4,
+        "suspicious": 2,
+        "infected": 1
+      },
+      "statusLegend": "(secured) = is scan me koi risk nahi mila — ye 100% guarantee NAHI hai, koi tool wo nahi de sakta. (suspicious) = kuch gadbad hai (sideloaded APK, khatarnak permissions, hidden executable) lekin pakka nahi — khud dekho, pehchante ho ya nahi. (infected) = mazboot malicious pattern (banking-trojan combo, stalkerware, photo ke bhesh me APK, KYC/bank scam) — turant action lo, report ke findings padho."
+    },
+    "security": {
+      "lockScreenSet": true,
+      "developerOptions": true,
+      "usbDebugging": true,
+      "adbTcpPort": "5555",
+      "httpProxy": ":0",
+      "privateDnsMode": "opportunistic",
+      "privateDnsHost": "",
+      "userCaCertificates": 1,
+      "vpnActive": true,
+      "locationMode": "3",
+      "mockLocationApps": null,
+      "rootBinaries": [
+        "/system/bin/su",
+        "/data/adb/magisk"
+      ],
+      "writableSystemPartitions": [],
+      "defaultApps": {
+        "sms": "com.google.android.apps.messaging",
+        "keyboard": "com.google.android.inputmethod.latin"
+      }
+    },
+    "files": {
+      "note": "Sirf metadata (naam/path/size/date) + phone par bana hash. Koi file, photo, message ya document PC par copy/open nahi hua.",
+      "totalFiles": 39,
+      "publicFiles": 39,
+      "capped": false,
+      "storageAreas": [
+        "/sdcard: 32 files (scanned)",
+        "/storage/emulated/10: 1 files (scanned)",
+        "/storage/1234-ABCD: 3 files (scanned)",
+        "/data/local/tmp: 2 files (scanned)"
+      ],
+      "totalBytes": 1233641344,
+      "suspiciousCount": 5,
+      "statusCounts": {
+        "secured": 34,
+        "suspicious": 3,
+        "infected": 2
+      },
+      "statusLegend": "(secured) = is scan me koi risk nahi mila — ye 100% guarantee NAHI hai, koi tool wo nahi de sakta. (suspicious) = kuch gadbad hai (sideloaded APK, khatarnak permissions, hidden executable) lekin pakka nahi — khud dekho, pehchante ho ya nahi. (infected) = mazboot malicious pattern (banking-trojan combo, stalkerware, photo ke bhesh me APK, KYC/bank scam) — turant action lo, report ke findings padho.",
+      "suspicious": [
+        {
+          "size": 8400000,
+          "modified": "2026-12-08 12:34",
+          "path": "/sdcard/Download/SBI-KYC-Update.apk",
+          "ageDays": 2,
+          "status": "infected",
+          "name": "SBI-KYC-Update.apk",
+          "flags": [
+            "APK file",
+            "scam-style naam (KYC/bank/refund/remote-access)",
+            "Download/WhatsApp/Telegram me APK",
+            "pichhle 2 din me aaya"
+          ],
+          "hash": "2ae903ce035f9b513e629601fe9dd9ebac584049e4238ad684b5b2310ee45591"
+        },
+        {
+          "size": 6100000,
+          "modified": "2026-12-09 12:34",
+          "path": "/sdcard/WhatsApp/Media/family-photo.jpg.apk",
+          "ageDays": 1,
+          "status": "infected",
+          "name": "family-photo.jpg.apk",
+          "flags": [
+            "APK file",
+            "DOUBLE EXTENSION (photo/document ban kar chhupa executable)",
+            "Download/WhatsApp/Telegram me APK",
+            "pichhle 1 din me aaya"
+          ],
+          "hash": "f3d725f86de6beb06acca2e363c471971817cb3d16356908d272b85be57c3b63"
+        },
+        {
+          "size": 45000,
+          "modified": "2026-12-06 12:34",
+          "path": "/sdcard/.hidden/run.sh",
+          "ageDays": 4,
+          "status": "suspicious",
+          "name": "run.sh",
+          "flags": [
+            "executable/script (.sh)",
+            "hidden file/folder",
+            "pichhle 4 din me aaya"
+          ],
+          "hash": "2fc6b5b77eafbc2c5d86c10c499c529d430f803df4852be106f135bb82dedf26"
+        },
+        {
+          "size": 15000000,
+          "modified": "2026-09-12 12:34",
+          "path": "/sdcard/Download/old-app.apk",
+          "ageDays": 89,
+          "status": "suspicious",
+          "name": "old-app.apk",
+          "flags": [
+            "APK file",
+            "Download/WhatsApp/Telegram me APK"
+          ],
+          "hash": "544336627709a1ed1a83b5e4044b9e24233b700409ed2c14d072aa07dcd6351b"
+        },
+        {
+          "size": 7000000,
+          "modified": "2026-12-10 12:34",
+          "path": "/data/local/tmp/payload.apk",
+          "ageDays": 0,
+          "status": "suspicious",
+          "name": "payload.apk",
+          "flags": [
+            "APK file",
+            "pichhle 0 din me aaya"
+          ],
+          "hash": "2b59e9ba993835e2aca36c3d9df86a6674305a6c1379a206d6f89515a5279f6c"
+        }
+      ],
+      "apkCount": 4,
+      "largest": [
+        {
+          "path": "/sdcard/Movies/big-movie.mkv",
+          "size": 900000000,
+          "modified": "2026-08-13 12:34"
+        },
+        {
+          "path": "/sdcard/DCIM/Camera/VID_2026.mp4",
+          "size": 52428800,
+          "modified": "2026-11-01 12:34"
+        },
+        {
+          "path": "/sdcard/WhatsApp/Media/WhatsApp Video/VID_2026.mp4",
+          "size": 52428800,
+          "modified": "2026-11-02 12:34"
+        },
+        {
+          "path": "/sdcard/Download/VID_2026 (1).mp4",
+          "size": 52428800,
+          "modified": "2026-11-03 12:34"
+        },
+        {
+          "path": "/storage/1234-ABCD/Backup/birthday-final.mp4",
+          "size": 52428800,
+          "modified": "2026-11-11 12:34"
+        },
+        {
+          "path": "/sdcard/Movies/trip.mp4",
+          "size": 20000000,
+          "modified": "2026-11-16 12:34"
+        },
+        {
+          "path": "/sdcard/Download/trip-trimmed.mp4",
+          "size": 19000000,
+          "modified": "2026-11-17 12:34"
+        },
+        {
+          "path": "/sdcard/Download/old-app.apk",
+          "size": 15000000,
+          "modified": "2026-09-12 12:34"
+        },
+        {
+          "path": "/sdcard/Download/SBI-KYC-Update.apk",
+          "size": 8400000,
+          "modified": "2026-12-08 12:34"
+        },
+        {
+          "path": "/data/local/tmp/payload.apk",
+          "size": 7000000,
+          "modified": "2026-12-10 12:34"
+        },
+        {
+          "path": "/sdcard/WhatsApp/Media/family-photo.jpg.apk",
+          "size": 6100000,
+          "modified": "2026-12-09 12:34"
+        },
+        {
+          "path": "/sdcard/Android/data/com.whatsapp/files/backup.db",
+          "size": 5000000,
+          "modified": "2026-12-09 12:34"
+        },
+        {
+          "path": "/sdcard/Download/📸 birthday photo.jpg",
+          "size": 4100000,
+          "modified": "2026-12-02 12:34"
+        },
+        {
+          "path": "/storage/1234-ABCD/Music/song.mp3",
+          "size": 4000000,
+          "modified": "2026-09-22 12:34"
+        },
+        {
+          "path": "/sdcard/DCIM/Camera/IMG_1002.jpg",
+          "size": 3200000,
+          "modified": "2026-11-26 12:34"
+        }
+      ],
+      "hiddenCount": 0,
+      "hashTool": "sha256sum"
+    },
+    "access": {
+      "note": "ADB shell legally jahan pahunch sakta hai, wo poora scan hua. Neeche saaf likha hai kya mila, kya band hai aur kyun — \"poora phone 100%\" ka jhootha daava koi tool imaandari se nahi kar sakta.",
+      "mode": "deep (saari accessible storage)",
+      "totalFilesSeen": 39,
+      "fileCap": 60000,
+      "aliasOverlapRemoved": 2,
+      "aliasesSkipped": [
+        "/storage/emulated/0 (= /sdcard, wahi jagah)",
+        "/storage/self/primary (= /sdcard, wahi jagah)"
+      ],
+      "areasScanned": [
+        {
+          "path": "/sdcard",
+          "label": "Internal storage (Download/DCIM/WhatsApp/Android/data/media/obb sab isme)",
+          "files": 32,
+          "status": "scanned"
+        },
+        {
+          "path": "/storage/emulated/10",
+          "label": "Doosra user/profile 10 ki shared storage",
+          "files": 1,
+          "status": "scanned"
+        },
+        {
+          "path": "/storage/1234-ABCD",
+          "label": "SD card",
+          "files": 3,
+          "status": "scanned"
+        },
+        {
+          "path": "/data/local/tmp",
+          "label": "ADB temp folder (yahan padi cheez aksar sideload/debug ki hoti hai)",
+          "files": 2,
+          "status": "scanned"
+        }
+      ],
+      "importantSubAreas": [
+        {
+          "path": "/sdcard/Android/data",
+          "label": "Apps ke external data folders",
+          "files": 1,
+          "status": "scanned"
+        },
+        {
+          "path": "/sdcard/Android/media",
+          "label": "Apps ke media folders (WhatsApp naye versions yahin)",
+          "files": 1,
+          "status": "scanned"
+        },
+        {
+          "path": "/sdcard/Android/obb",
+          "label": "Game expansion files",
+          "files": 0,
+          "status": "scanned"
+        },
+        {
+          "path": "/sdcard/Download",
+          "label": "Downloads",
+          "files": 13,
+          "status": "scanned"
+        },
+        {
+          "path": "/sdcard/DCIM",
+          "label": "Camera",
+          "files": 4,
+          "status": "scanned"
+        }
+      ],
+      "mediaStore": {
+        "status": "scanned",
+        "filesSeen": 3,
+        "extraFiles": 1
+      },
+      "rootMode": {
+        "requested": false,
+        "active": false,
+        "files": 0
+      },
+      "areasBlocked": [
+        {
+          "path": "/data/data (har app ka private data: chats ke database, login tokens, settings)",
+          "reason": "Android ka sandbox. Bina root ke KOI app ya tool — hum bhi nahi — ye nahi padh sakta, aur yahi phone ki sabse badi security hai. Phone pehle se rooted hai to --root se sirf path/size dikh sakta hai; ye tool phone ko root/exploit kabhi nahi karega"
+        },
+        {
+          "path": "/data/misc/keystore, lock screen aur fingerprint data",
+          "reason": "Hardware-backed secure jagah. Root ke saath bhi asli keys/fingerprint nahi nikalte, aur nikalne ki koshish ye tool karta hi nahi"
+        },
+        {
+          "path": "Doosre user/work profile ka app-private data",
+          "reason": "Profile isolation — shared storage dikh sakti hai (upar areas me), private data nahi"
+        },
+        {
+          "path": "Kuch apps ke scoped-storage hisse (Android 11+)",
+          "reason": "Jo folder Android ne ADB shell ke liye band rakha, wo listing me nahi aata. MediaStore cross-check isiliye hai, lekin wo bhi sirf media files tak hai"
+        }
+      ],
+      "systemPartitions": "/system, /vendor, /product ke naam ADB ko aksar dikhte hain (read-only listing), lekin wo OS ki apni files hain — duplicate/malicious file scan me daalne se sirf noise aata, isliye scan nahi kiye. System ki health bootloader/SELinux/verified-boot/root-indicator checks se hoti hai (Security section)"
+    },
+    "duplicates": {
+      "minSizeBytes": 102400,
+      "note": "READ-ONLY: tool kuch delete nahi karta. Sirf naam/path/size/hash dekha gaya, file ka content PC par kabhi nahi aaya. Kaunsi copy rakhni hai ye tum decide karo.",
+      "categories": "1) Exact duplicates = content bilkul same, naam chahe alag ho. 2) Similar naam = naam lagbhag same, content same ya alag — label padho. 3) Similar content = zyadatar tukde same (trim/edit wali copy), khud verify karo.",
+      "groups": [
+        {
+          "names": [
+            "VID_2026.mp4",
+            "VID_2026 (1).mp4",
+            "birthday-final.mp4"
+          ],
+          "differentNames": true,
+          "sizeBytes": 52428800,
+          "sizeHuman": "50.0 MB",
+          "count": 4,
+          "wastedBytes": 157286400,
+          "wastedHuman": "150 MB",
+          "hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "cacheOrThumbnailNoise": false,
+          "paths": [
+            "/sdcard/DCIM/Camera/VID_2026.mp4",
+            "/sdcard/WhatsApp/Media/WhatsApp Video/VID_2026.mp4",
+            "/sdcard/Download/VID_2026 (1).mp4",
+            "/storage/1234-ABCD/Backup/birthday-final.mp4"
+          ],
+          "suggestion": "Ek copy rakho (sabse saaf folder wali, jaise DCIM/Pictures), baaki khud phone ke file manager se delete karo. WhatsApp/Telegram wali copy aam tor par extra hoti hai."
+        },
+        {
+          "names": [
+            "IMG_1001.jpg",
+            "IMG_1001 (1).jpg"
+          ],
+          "differentNames": true,
+          "sizeBytes": 2400000,
+          "sizeHuman": "2.3 MB",
+          "count": 3,
+          "wastedBytes": 4800000,
+          "wastedHuman": "4.6 MB",
+          "hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "cacheOrThumbnailNoise": false,
+          "paths": [
+            "/sdcard/DCIM/Camera/IMG_1001.jpg",
+            "/sdcard/Pictures/IMG_1001.jpg",
+            "/storage/1234-ABCD/DCIM/IMG_1001 (1).jpg"
+          ],
+          "suggestion": "Ek copy rakho (sabse saaf folder wali, jaise DCIM/Pictures), baaki khud phone ke file manager se delete karo. WhatsApp/Telegram wali copy aam tor par extra hoti hai."
+        },
+        {
+          "names": [
+            "शादी-वीडियो.mp4",
+            "शादी-वीडियो (1).mp4"
+          ],
+          "differentNames": true,
+          "sizeBytes": 3000000,
+          "sizeHuman": "2.9 MB",
+          "count": 2,
+          "wastedBytes": 3000000,
+          "wastedHuman": "2.9 MB",
+          "hash": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+          "cacheOrThumbnailNoise": false,
+          "paths": [
+            "/sdcard/DCIM/शादी-वीडियो.mp4",
+            "/sdcard/Download/शादी-वीडियो (1).mp4"
+          ],
+          "suggestion": "Ek copy rakho (sabse saaf folder wali, jaise DCIM/Pictures), baaki khud phone ke file manager se delete karo. WhatsApp/Telegram wali copy aam tor par extra hoti hai."
+        }
+      ],
+      "totalWastedBytes": 165086400,
+      "confirmed": true,
+      "similarNames": [
+        {
+          "names": [
+            "VID_2026.mp4",
+            "VID_2026 (1).mp4"
+          ],
+          "normalisedName": "vid 2026",
+          "extensions": [
+            "mp4"
+          ],
+          "count": 3,
+          "contentStatus": "same-content",
+          "contentLabel": "Content BILKUL SAME hai (confirmed duplicate)",
+          "suggestion": "Ek copy rakho, baaki khud hata sakte ho.",
+          "totalBytes": 157286400,
+          "totalHuman": "150 MB",
+          "cacheOrThumbnailNoise": false,
+          "files": [
+            {
+              "path": "/sdcard/DCIM/Camera/VID_2026.mp4",
+              "sizeBytes": 52428800,
+              "sizeHuman": "50.0 MB",
+              "modified": "2026-11-01 12:34"
+            },
+            {
+              "path": "/sdcard/WhatsApp/Media/WhatsApp Video/VID_2026.mp4",
+              "sizeBytes": 52428800,
+              "sizeHuman": "50.0 MB",
+              "modified": "2026-11-02 12:34"
+            },
+            {
+              "path": "/sdcard/Download/VID_2026 (1).mp4",
+              "sizeBytes": 52428800,
+              "sizeHuman": "50.0 MB",
+              "modified": "2026-11-03 12:34"
+            }
+          ]
+        },
+        {
+          "names": [
+            "IMG_1001.jpg",
+            "IMG_1001 (1).jpg"
+          ],
+          "normalisedName": "img 1001",
+          "extensions": [
+            "jpg"
+          ],
+          "count": 3,
+          "contentStatus": "same-content",
+          "contentLabel": "Content BILKUL SAME hai (confirmed duplicate)",
+          "suggestion": "Ek copy rakho, baaki khud hata sakte ho.",
+          "totalBytes": 7200000,
+          "totalHuman": "6.9 MB",
+          "cacheOrThumbnailNoise": false,
+          "files": [
+            {
+              "path": "/sdcard/DCIM/Camera/IMG_1001.jpg",
+              "sizeBytes": 2400000,
+              "sizeHuman": "2.3 MB",
+              "modified": "2026-10-12 12:34"
+            },
+            {
+              "path": "/sdcard/Pictures/IMG_1001.jpg",
+              "sizeBytes": 2400000,
+              "sizeHuman": "2.3 MB",
+              "modified": "2026-10-13 12:34"
+            },
+            {
+              "path": "/storage/1234-ABCD/DCIM/IMG_1001 (1).jpg",
+              "sizeBytes": 2400000,
+              "sizeHuman": "2.3 MB",
+              "modified": "2026-11-11 12:34"
+            }
+          ]
+        },
+        {
+          "names": [
+            "report-a.pdf",
+            "report-b.pdf"
+          ],
+          "normalisedName": "report a",
+          "extensions": [
+            "pdf"
+          ],
+          "count": 2,
+          "contentStatus": "different-content",
+          "contentLabel": "Naam similar hai lekin content ALAG hai",
+          "suggestion": "Bina khole delete MAT karo — ye alag files hain, bas naam milta-julta hai.",
+          "totalBytes": 2000000,
+          "totalHuman": "1.9 MB",
+          "cacheOrThumbnailNoise": false,
+          "files": [
+            {
+              "path": "/sdcard/Documents/report-a.pdf",
+              "sizeBytes": 1000000,
+              "sizeHuman": "977 KB",
+              "modified": "2026-11-21 12:34"
+            },
+            {
+              "path": "/sdcard/Documents/report-b.pdf",
+              "sizeBytes": 1000000,
+              "sizeHuman": "977 KB",
+              "modified": "2026-11-22 12:34"
+            }
+          ]
+        },
+        {
+          "names": [
+            "Invoice.pdf",
+            "Invoice (1).pdf"
+          ],
+          "normalisedName": "invoice",
+          "extensions": [
+            "pdf"
+          ],
+          "count": 2,
+          "contentStatus": "different-content",
+          "contentLabel": "Naam similar hai lekin content ALAG hai",
+          "suggestion": "Bina khole delete MAT karo — ye alag files hain, bas naam milta-julta hai.",
+          "totalBytes": 1650000,
+          "totalHuman": "1.6 MB",
+          "cacheOrThumbnailNoise": false,
+          "files": [
+            {
+              "path": "/sdcard/Documents/Invoice.pdf",
+              "sizeBytes": 800000,
+              "sizeHuman": "781 KB",
+              "modified": "2026-11-27 12:34"
+            },
+            {
+              "path": "/sdcard/Download/Invoice (1).pdf",
+              "sizeBytes": 850000,
+              "sizeHuman": "830 KB",
+              "modified": "2026-11-28 12:34"
+            }
+          ]
+        },
+        {
+          "names": [
+            "contract-final.pdf",
+            "contract-finl.pdf"
+          ],
+          "normalisedName": "contract final",
+          "extensions": [
+            "pdf"
+          ],
+          "count": 2,
+          "contentStatus": "different-content",
+          "contentLabel": "Naam similar hai lekin content ALAG hai",
+          "suggestion": "Bina khole delete MAT karo — ye alag files hain, bas naam milta-julta hai.",
+          "totalBytes": 1220000,
+          "totalHuman": "1.2 MB",
+          "cacheOrThumbnailNoise": false,
+          "files": [
+            {
+              "path": "/sdcard/Documents/contract-final.pdf",
+              "sizeBytes": 600000,
+              "sizeHuman": "586 KB",
+              "modified": "2026-11-21 12:34"
+            },
+            {
+              "path": "/sdcard/Documents/contract-finl.pdf",
+              "sizeBytes": 620000,
+              "sizeHuman": "605 KB",
+              "modified": "2026-11-23 12:34"
+            }
+          ]
+        }
+      ],
+      "similarContent": {
+        "pairs": [
+          {
+            "similarityPercent": 80,
+            "chunksMatched": "4/5 tukde bilkul same",
+            "a": {
+              "path": "/sdcard/Download/trip-trimmed.mp4",
+              "sizeBytes": 19000000,
+              "sizeHuman": "18.1 MB"
+            },
+            "b": {
+              "path": "/sdcard/Movies/trip.mp4",
+              "sizeBytes": 20000000,
+              "sizeHuman": "19.1 MB"
+            },
+            "suggestion": "Exact duplicate nahi hai — trim/edit wali copy lagti hai. Dono khol kar khud verify karo, phir jo nahi chahiye use hatao."
+          }
+        ],
+        "note": "Tukdon (chunks) ke hash se andaza hai: trim ki hui video, thoda edit kiya document, aakhir me kuch juda hua file pakda jaata hai. LIMIT: resize/recompress ki hui photo aur re-encode ki hui video ke tukde bilkul badal jaate hain, wo yahan NAHI dikhegi. Wo pakadne ke liye photos PC par copy karni padti (perceptual matching) — privacy ke liye ye tool wo karta hi nahi.",
+        "candidates": 23,
+        "fingerprinted": 23
+      },
+      "sameSizeGroups": 5,
+      "candidateFiles": 14,
+      "method": "sha256sum computed on the phone itself (content never copied to PC); naam alag ho tab bhi pakda jaata hai",
+      "totalWastedHuman": "157 MB",
+      "duplicateFiles": 6
+    },
+    "activity": {
+      "note": "Usage/battery data sirf is PC par rehta hai, kahin upload nahi hota. App ke naam aur time hain — koi message/photo/content nahi. Batterystats ke number Android ke ESTIMATE hain, meter reading nahi.",
+      "backgroundServices": [
+        {
+          "package": "com.whatsapp",
+          "service": ".messaging.MessageService",
+          "runningFor": "2 din 4 ghante",
+          "runningMs": 187800000,
+          "lastActivityAgo": "3 min",
+          "foregroundService": false
+        },
+        {
+          "package": "com.instagram.android",
+          "service": ".push.PushService",
+          "runningFor": "9 ghante 30 min",
+          "runningMs": 34200000,
+          "lastActivityAgo": "1 min",
+          "foregroundService": true
+        },
+        {
+          "package": "com.sbi.kyc.update",
+          "service": ".SyncService",
+          "runningFor": "7 ghante 15 min",
+          "runningMs": 26100000,
+          "lastActivityAgo": "2 min",
+          "foregroundService": true
+        },
+        {
+          "package": "com.spotify.music",
+          "service": ".PlaybackService",
+          "runningFor": "45 min",
+          "runningMs": 2700000,
+          "lastActivityAgo": "5 min",
+          "foregroundService": false
+        }
+      ],
+      "processes": [
+        {
+          "pid": "100",
+          "name": "system_server",
+          "runningFor": "5 din 0 ghante",
+          "runningMs": 432000000
+        },
+        {
+          "pid": "1234",
+          "name": "com.whatsapp",
+          "runningFor": "2 din 4 ghante",
+          "runningMs": 187800000
+        },
+        {
+          "pid": "2345",
+          "name": "com.instagram.android",
+          "runningFor": "9 ghante 30 min",
+          "runningMs": 34200000
+        },
+        {
+          "pid": "3456",
+          "name": "com.sbi.kyc.update",
+          "runningFor": "7 ghante 15 min",
+          "runningMs": 26100000
+        },
+        {
+          "pid": "4567",
+          "name": "com.spotify.music",
+          "runningFor": "45 min",
+          "runningMs": 2700000
+        }
+      ],
+      "wakelocks": [
+        {
+          "type": "PARTIAL_WAKE_LOCK",
+          "name": "com.instagram.android:VideoWakeLock",
+          "package": "com.instagram.android",
+          "heldFor": "2 ghante 15 min",
+          "heldMs": 8100000
+        },
+        {
+          "type": "PARTIAL_WAKE_LOCK",
+          "name": "com.sbi.kyc.update:Sync",
+          "package": "com.sbi.kyc.update",
+          "heldFor": "1 ghante 40 min",
+          "heldMs": 6000000
+        }
+      ],
+      "topUsage": [
+        {
+          "package": "com.instagram.android",
+          "foregroundMs": 19800000,
+          "foregroundTime": "5 ghante 30 min",
+          "launches": 142,
+          "lastUsed": "2026-12-11 11:00"
+        },
+        {
+          "package": "com.whatsapp",
+          "foregroundMs": 10800000,
+          "foregroundTime": "3 ghante 0 min",
+          "launches": 98,
+          "lastUsed": "2026-12-11 10:30"
+        },
+        {
+          "package": "com.google.android.youtube",
+          "foregroundMs": 7200000,
+          "foregroundTime": "2 ghante 0 min",
+          "launches": 31,
+          "lastUsed": "2026-12-10 22:00"
+        },
+        {
+          "package": "com.spotify.music",
+          "foregroundMs": 3600000,
+          "foregroundTime": "1 ghante 0 min",
+          "launches": 12,
+          "lastUsed": "2026-12-11 09:00"
+        }
+      ],
+      "topCpu": [
+        {
+          "process": "com.instagram.android",
+          "cpuPercent": 32,
+          "detail": "22% user + 10% kernel"
+        },
+        {
+          "process": "com.sbi.kyc.update",
+          "cpuPercent": 8,
+          "detail": "6% user + 2% kernel"
+        },
+        {
+          "process": "com.whatsapp",
+          "cpuPercent": 5,
+          "detail": "3% user + 2% kernel"
+        },
+        {
+          "process": "system_server",
+          "cpuPercent": 3,
+          "detail": "2% user + 1% kernel"
+        }
+      ],
+      "topRam": [
+        {
+          "process": "com.instagram.android",
+          "ramBytes": 911485952,
+          "ramHuman": "869 MB"
+        },
+        {
+          "process": "com.whatsapp",
+          "ramBytes": 467751936,
+          "ramHuman": "446 MB"
+        },
+        {
+          "process": "com.google.android.youtube",
+          "ramBytes": 215040000,
+          "ramHuman": "205 MB"
+        },
+        {
+          "process": "com.sbi.kyc.update",
+          "ramBytes": 122880000,
+          "ramHuman": "117 MB"
+        }
+      ],
+      "topStorage": [
+        {
+          "package": "com.whatsapp",
+          "appBytes": 120000000,
+          "dataBytes": 4500000000,
+          "totalBytes": 4620000000,
+          "totalHuman": "4.3 GB"
+        },
+        {
+          "package": "com.instagram.android",
+          "appBytes": 180000000,
+          "dataBytes": 2100000000,
+          "totalBytes": 2280000000,
+          "totalHuman": "2.1 GB"
+        },
+        {
+          "package": "com.spotify.music",
+          "appBytes": 90000000,
+          "dataBytes": 1200000000,
+          "totalBytes": 1290000000,
+          "totalHuman": "1.2 GB"
+        },
+        {
+          "package": "com.google.android.youtube",
+          "appBytes": 150000000,
+          "dataBytes": 800000000,
+          "totalBytes": 950000000,
+          "totalHuman": "906 MB"
+        }
+      ],
+      "topNetwork": [
+        {
+          "uid": 10145,
+          "package": "com.instagram.android",
+          "bytes": 5500000000,
+          "human": "5.1 GB"
+        },
+        {
+          "uid": 10123,
+          "package": "com.whatsapp",
+          "bytes": 1100000000,
+          "human": "1.0 GB"
+        },
+        {
+          "uid": 10210,
+          "package": "com.sbi.kyc.update",
+          "bytes": 125000000,
+          "human": "119 MB"
+        }
+      ],
+      "batteryCauses": [
+        {
+          "cause": "com.instagram.android",
+          "evidence": "Android ka estimate: ~820 mAh khaya ( cpu=520 wifi=140 screen=160 ); abhi CPU ka 32% le raha hai; wakelock pakda hua hai (com.instagram.android:VideoWakeLock, 2 ghante 15 min se) — phone deep-sleep nahi ja pata; background service 9 ghante 30 min se chal rahi hai (.push.PushService); screen par sabse zyada time: 5 ghante 30 min; 14 background jobs schedule kiye hue hain",
+          "score": 185,
+          "fix": "Settings > Apps > ye app > Battery > \"Restricted\" karo. Kaam ka nahi hai to uninstall. Social/video app hai to background data + notifications kam karo, aur app update karo (purane version me drain bugs hote hain)."
+        },
+        {
+          "cause": "com.sbi.kyc.update",
+          "evidence": "Android ka estimate: ~260 mAh khaya ( cpu=180 gps=50 wifi=30 ); abhi CPU ka 8% le raha hai; wakelock pakda hua hai (com.sbi.kyc.update:Sync, 1 ghante 40 min se) — phone deep-sleep nahi ja pata; background service 7 ghante 15 min se chal rahi hai (.SyncService)",
+          "score": 102,
+          "fix": "Settings > Apps > ye app > Battery > \"Restricted\" karo. Kaam ka nahi hai to uninstall. Social/video app hai to background data + notifications kam karo, aur app update karo (purane version me drain bugs hote hain)."
+        },
+        {
+          "cause": "com.whatsapp",
+          "evidence": "Android ka estimate: ~310 mAh khaya ( cpu=140 wifi=90 ); abhi CPU ka 5% le raha hai; background service 2 din 4 ghante se chal rahi hai (.messaging.MessageService); screen par sabse zyada time: 3 ghante 0 min",
+          "score": 84,
+          "fix": "Settings > Apps > ye app > Battery > \"Restricted\" karo. Kaam ka nahi hai to uninstall. Social/video app hai to background data + notifications kam karo, aur app update karo (purane version me drain bugs hote hain)."
+        },
+        {
+          "cause": "com.google.android.youtube",
+          "evidence": "Android ka estimate: ~190 mAh khaya ( cpu=90 screen=100 ); screen par sabse zyada time: 2 ghante 0 min",
+          "score": 60,
+          "fix": "Settings > Apps > ye app > Battery > \"Restricted\" karo. Kaam ka nahi hai to uninstall. Social/video app hai to background data + notifications kam karo, aur app update karo (purane version me drain bugs hote hain)."
+        },
+        {
+          "cause": "Screen brightness bahut zyada (90%)",
+          "evidence": "Screen aam tor par sabse bada battery kharcha hai; screen on time: 6h 12m 3s",
+          "score": 35,
+          "fix": "Adaptive brightness on karo, timeout 30 second rakho, dark mode (AMOLED par) help karta hai."
+        },
+        {
+          "cause": "Phone garam chal raha hai (43.5°C)",
+          "evidence": "Garmi = tez drain + battery ageing",
+          "score": 30,
+          "fix": "Cover hatao, charging ke time game/video mat chalao, upar wale CPU hog apps band karo."
+        },
+        {
+          "cause": "Mobile network radio",
+          "evidence": "Mobile radio active: 3h 45m 0s; signal scanning: 42m 0s (kamzor signal me phone zyada power lagata hai)",
+          "score": 20,
+          "fix": "Kamzor signal wali jagah Wi-Fi use karo, 5G ki jagah 4G try karo, doosri SIM band rakho agar use nahi hoti."
+        },
+        {
+          "cause": "GPS / location",
+          "evidence": "GPS active: 1h 20m 0s",
+          "score": 18,
+          "fix": "Settings > Location > App permissions me \"All the time\" wale apps ko \"While using\" karo."
+        },
+        {
+          "cause": "VPN hamesha on",
+          "evidence": "Saara traffic encrypt ho kar ja raha hai",
+          "score": 12,
+          "fix": "Zaroorat na ho to VPN band rakho."
+        },
+        {
+          "cause": "system_server",
+          "evidence": "abhi CPU ka 3% le raha hai",
+          "score": 6,
+          "fix": "Settings > Apps > ye app > Battery > \"Restricted\" karo. Kaam ka nahi hai to uninstall. Social/video app hai to background data + notifications kam karo, aur app update karo (purane version me drain bugs hote hain)."
+        }
+      ],
+      "foregroundApp": "com.instagram.android",
+      "backgroundServiceCount": 4,
+      "processCount": 5,
+      "appProcesses": [
+        {
+          "pid": "1234",
+          "name": "com.whatsapp",
+          "runningFor": "2 din 4 ghante",
+          "runningMs": 187800000
+        },
+        {
+          "pid": "2345",
+          "name": "com.instagram.android",
+          "runningFor": "9 ghante 30 min",
+          "runningMs": 34200000
+        },
+        {
+          "pid": "3456",
+          "name": "com.sbi.kyc.update",
+          "runningFor": "7 ghante 15 min",
+          "runningMs": 26100000
+        },
+        {
+          "pid": "4567",
+          "name": "com.spotify.music",
+          "runningFor": "45 min",
+          "runningMs": 2700000
+        }
+      ],
+      "screenOnNow": true,
+      "scheduledJobs": [
+        {
+          "package": "com.instagram.android",
+          "jobs": 14
+        },
+        {
+          "package": "com.whatsapp",
+          "jobs": 1
+        },
+        {
+          "package": "com.sbi.kyc.update",
+          "jobs": 1
+        }
+      ],
+      "scheduledJobTotal": 16,
+      "alarms": [
+        {
+          "package": "com.instagram.android",
+          "alarms": 1
+        },
+        {
+          "package": "com.whatsapp",
+          "alarms": 1
+        }
+      ],
+      "alwaysOn": {
+        "accessibility": [
+          "com.sbi.kyc.update"
+        ],
+        "notificationListeners": [
+          "com.sbi.kyc.update"
+        ],
+        "deviceAdmins": [
+          "com.sbi.kyc.update"
+        ],
+        "vpnActive": true
+      },
+      "cpuTotalPercent": 52,
+      "brightnessPercent": 90,
+      "batteryNow": {
+        "levelPercent": 64,
+        "health": "good",
+        "status": "charging",
+        "temperatureC": 43.5,
+        "voltageMV": 4123,
+        "acPowered": false,
+        "usbPowered": true,
+        "cycleCount": 412,
+        "technology": "Li-ion"
+      },
+      "batterystats": {
+        "perApp": [
+          {
+            "uid": 10145,
+            "package": "com.instagram.android",
+            "estimatedMah": 820,
+            "detail": " cpu=520 wifi=140 screen=160 "
+          },
+          {
+            "uid": 10123,
+            "package": "com.whatsapp",
+            "estimatedMah": 310,
+            "detail": " cpu=140 wifi=90 "
+          },
+          {
+            "uid": 10210,
+            "package": "com.sbi.kyc.update",
+            "estimatedMah": 260,
+            "detail": " cpu=180 gps=50 wifi=30 "
+          },
+          {
+            "uid": 10130,
+            "package": "com.google.android.youtube",
+            "estimatedMah": 190,
+            "detail": " cpu=90 screen=100 "
+          }
+        ],
+        "hints": {
+          "screenOn": "6h 12m 3s",
+          "screenOff": "10h 0m 0s",
+          "wifiOn": "14h 0m 0s",
+          "wifiRunning": "9h 30m 0s",
+          "mobileRadioActive": "3h 45m 0s",
+          "gps": "1h 20m 0s",
+          "signalScanning": "42m 0s",
+          "estimatedScreenMah": "640",
+          "estimatedCellMah": "120",
+          "estimatedWifiMah": "210"
+        }
+      },
+      "drainSuspects": [
+        {
+          "package": "com.instagram.android",
+          "points": 185,
+          "why": [
+            "Android ka estimate: ~820 mAh khaya ( cpu=520 wifi=140 screen=160 )",
+            "abhi CPU ka 32% le raha hai",
+            "wakelock pakda hua hai (com.instagram.android:VideoWakeLock, 2 ghante 15 min se) — phone deep-sleep nahi ja pata",
+            "background service 9 ghante 30 min se chal rahi hai (.push.PushService)",
+            "screen par sabse zyada time: 5 ghante 30 min",
+            "14 background jobs schedule kiye hue hain"
+          ]
+        },
+        {
+          "package": "com.sbi.kyc.update",
+          "points": 102,
+          "why": [
+            "Android ka estimate: ~260 mAh khaya ( cpu=180 gps=50 wifi=30 )",
+            "abhi CPU ka 8% le raha hai",
+            "wakelock pakda hua hai (com.sbi.kyc.update:Sync, 1 ghante 40 min se) — phone deep-sleep nahi ja pata",
+            "background service 7 ghante 15 min se chal rahi hai (.SyncService)"
+          ]
+        },
+        {
+          "package": "com.whatsapp",
+          "points": 83.5,
+          "why": [
+            "Android ka estimate: ~310 mAh khaya ( cpu=140 wifi=90 )",
+            "abhi CPU ka 5% le raha hai",
+            "background service 2 din 4 ghante se chal rahi hai (.messaging.MessageService)",
+            "screen par sabse zyada time: 3 ghante 0 min"
+          ]
+        },
+        {
+          "package": "com.google.android.youtube",
+          "points": 59.5,
+          "why": [
+            "Android ka estimate: ~190 mAh khaya ( cpu=90 screen=100 )",
+            "screen par sabse zyada time: 2 ghante 0 min"
+          ]
+        },
+        {
+          "package": "system_server",
+          "points": 6,
+          "why": [
+            "abhi CPU ka 3% le raha hai"
+          ]
+        }
+      ]
+    },
+    "runtime": {
+      "listeningPorts": [
+        {
+          "proto": "tcp",
+          "port": 5555,
+          "scope": "all interfaces (network se reachable ho sakta hai)"
+        },
+        {
+          "proto": "tcp",
+          "port": 5037,
+          "scope": "all interfaces (network se reachable ho sakta hai)"
+        },
+        {
+          "proto": "udp",
+          "port": 5353,
+          "scope": "all interfaces (network se reachable ho sakta hai)"
+        }
+      ],
+      "establishedConnections": 0,
+      "note": "Remote IP addresses report me nahi likhe (privacy). Sirf ports aur count."
+    }
+  },
+  "auditLog": [
+    {
+      "time": "2026-12-11T10:41:31.326Z",
+      "command": "adb devices -l",
+      "ok": true,
+      "ms": 87
+    },
+    {
+      "time": "2026-12-11T10:41:31.417Z",
+      "command": "adb -s R5***99 shell getprop",
+      "ok": true,
+      "ms": 86
+    },
+    {
+      "time": "2026-12-11T10:41:31.505Z",
+      "command": "adb -s R5***99 shell getenforce",
+      "ok": true,
+      "ms": 87
+    },
+    {
+      "time": "2026-12-11T10:41:31.585Z",
+      "command": "adb -s R5***99 shell cat /proc/uptime",
+      "ok": true,
+      "ms": 80
+    },
+    {
+      "time": "2026-12-11T10:41:31.669Z",
+      "command": "adb -s R5***99 shell cat /proc/cpuinfo",
+      "ok": true,
+      "ms": 82
+    },
+    {
+      "time": "2026-12-11T10:41:31.753Z",
+      "command": "adb -s R5***99 shell cat /sys/devices/system/cpu/cpu0/cpufreq/cpuinfo_max_freq",
+      "ok": true,
+      "ms": 84
+    },
+    {
+      "time": "2026-12-11T10:41:31.834Z",
+      "command": "adb -s R5***99 shell cat /proc/meminfo",
+      "ok": true,
+      "ms": 81
+    },
+    {
+      "time": "2026-12-11T10:41:31.919Z",
+      "command": "adb -s R5***99 shell df -k",
+      "ok": true,
+      "ms": 85
+    },
+    {
+      "time": "2026-12-11T10:41:32.000Z",
+      "command": "adb -s R5***99 shell dumpsys battery",
+      "ok": true,
+      "ms": 81
+    },
+    {
+      "time": "2026-12-11T10:41:32.087Z",
+      "command": "adb -s R5***99 shell cat /sys/class/power_supply/battery/cycle_count",
+      "ok": true,
+      "ms": 87
+    },
+    {
+      "time": "2026-12-11T10:41:32.178Z",
+      "command": "adb -s R5***99 shell wm size",
+      "ok": true,
+      "ms": 90
+    },
+    {
+      "time": "2026-12-11T10:41:32.266Z",
+      "command": "adb -s R5***99 shell wm density",
+      "ok": true,
+      "ms": 88
+    },
+    {
+      "time": "2026-12-11T10:41:32.354Z",
+      "command": "adb -s R5***99 shell dumpsys display",
+      "ok": true,
+      "ms": 88
+    },
+    {
+      "time": "2026-12-11T10:41:32.441Z",
+      "command": "adb -s R5***99 shell dumpsys sensorservice",
+      "ok": true,
+      "ms": 87
+    },
+    {
+      "time": "2026-12-11T10:41:32.526Z",
+      "command": "adb -s R5***99 shell dumpsys media.camera",
+      "ok": true,
+      "ms": 84
+    },
+    {
+      "time": "2026-12-11T10:41:32.613Z",
+      "command": "adb -s R5***99 shell pm list features",
+      "ok": true,
+      "ms": 86
+    },
+    {
+      "time": "2026-12-11T10:41:32.698Z",
+      "command": "adb -s R5***99 shell cat /proc/bus/input/devices",
+      "ok": true,
+      "ms": 84
+    },
+    {
+      "time": "2026-12-11T10:41:32.788Z",
+      "command": "adb -s R5***99 shell dumpsys audio",
+      "ok": true,
+      "ms": 89
+    },
+    {
+      "time": "2026-12-11T10:41:32.876Z",
+      "command": "adb -s R5***99 shell dumpsys usb",
+      "ok": true,
+      "ms": 88
+    },
+    {
+      "time": "2026-12-11T10:41:32.968Z",
+      "command": "adb -s R5***99 shell dumpsys thermalservice",
+      "ok": true,
+      "ms": 92
+    },
+    {
+      "time": "2026-12-11T10:41:33.050Z",
+      "command": "adb -s R5***99 shell pm list packages -3 -f -i",
+      "ok": true,
+      "ms": 81
+    },
+    {
+      "time": "2026-12-11T10:41:33.141Z",
+      "command": "adb -s R5***99 shell pm list packages -s",
+      "ok": true,
+      "ms": 91
+    },
+    {
+      "time": "2026-12-11T10:41:33.231Z",
+      "command": "adb -s R5***99 shell pm list packages -d",
+      "ok": true,
+      "ms": 90
+    },
+    {
+      "time": "2026-12-11T10:41:33.312Z",
+      "command": "adb -s R5***99 shell settings get secure enabled_accessibility_services",
+      "ok": true,
+      "ms": 80
+    },
+    {
+      "time": "2026-12-11T10:41:33.394Z",
+      "command": "adb -s R5***99 shell settings get secure enabled_notification_listeners",
+      "ok": true,
+      "ms": 82
+    },
+    {
+      "time": "2026-12-11T10:41:33.482Z",
+      "command": "adb -s R5***99 shell settings get secure sms_default_application",
+      "ok": true,
+      "ms": 88
+    },
+    {
+      "time": "2026-12-11T10:41:33.575Z",
+      "command": "adb -s R5***99 shell settings get secure default_input_method",
+      "ok": true,
+      "ms": 93
+    },
+    {
+      "time": "2026-12-11T10:41:33.658Z",
+      "command": "adb -s R5***99 shell settings get global install_non_market_apps",
+      "ok": true,
+      "ms": 83
+    },
+    {
+      "time": "2026-12-11T10:41:33.745Z",
+      "command": "adb -s R5***99 shell settings get secure install_non_market_apps",
+      "ok": true,
+      "ms": 87
+    },
+    {
+      "time": "2026-12-11T10:41:33.828Z",
+      "command": "adb -s R5***99 shell settings get global package_verifier_enable",
+      "ok": true,
+      "ms": 83
+    },
+    {
+      "time": "2026-12-11T10:41:33.913Z",
+      "command": "adb -s R5***99 shell dumpsys device_policy",
+      "ok": true,
+      "ms": 85
+    },
+    {
+      "time": "2026-12-11T10:41:33.995Z",
+      "command": "adb -s R5***99 shell pm list users",
+      "ok": true,
+      "ms": 82
+    },
+    {
+      "time": "2026-12-11T10:41:34.081Z",
+      "command": "adb -s R5***99 shell dumpsys package com.whatsapp",
+      "ok": true,
+      "ms": 85
+    },
+    {
+      "time": "2026-12-11T10:41:34.170Z",
+      "command": "adb -s R5***99 shell dumpsys package com.instagram.android",
+      "ok": true,
+      "ms": 87
+    },
+    {
+      "time": "2026-12-11T10:41:34.265Z",
+      "command": "adb -s R5***99 shell dumpsys package com.google.android.youtube",
+      "ok": true,
+      "ms": 94
+    },
+    {
+      "time": "2026-12-11T10:41:34.360Z",
+      "command": "adb -s R5***99 shell dumpsys package com.sbi.kyc.update",
+      "ok": true,
+      "ms": 94
+    },
+    {
+      "time": "2026-12-11T10:41:34.447Z",
+      "command": "adb -s R5***99 shell appops get com.sbi.kyc.update SYSTEM_ALERT_WINDOW",
+      "ok": true,
+      "ms": 87
+    },
+    {
+      "time": "2026-12-11T10:41:34.531Z",
+      "command": "adb -s R5***99 shell dumpsys package com.topjohnwu.magisk",
+      "ok": true,
+      "ms": 83
+    },
+    {
+      "time": "2026-12-11T10:41:34.620Z",
+      "command": "adb -s R5***99 shell dumpsys package com.free.vpn.proxy",
+      "ok": true,
+      "ms": 89
+    },
+    {
+      "time": "2026-12-11T10:41:34.721Z",
+      "command": "adb -s R5***99 shell dumpsys package com.spotify.music",
+      "ok": true,
+      "ms": 101
+    },
+    {
+      "time": "2026-12-11T10:41:34.813Z",
+      "command": "adb -s R5***99 shell settings get secure lockscreen.disabled",
+      "ok": true,
+      "ms": 90
+    },
+    {
+      "time": "2026-12-11T10:41:34.907Z",
+      "command": "adb -s R5***99 shell dumpsys lock_settings",
+      "ok": true,
+      "ms": 94
+    },
+    {
+      "time": "2026-12-11T10:41:35.003Z",
+      "command": "adb -s R5***99 shell settings get global development_settings_enabled",
+      "ok": true,
+      "ms": 96
+    },
+    {
+      "time": "2026-12-11T10:41:35.090Z",
+      "command": "adb -s R5***99 shell settings get global adb_enabled",
+      "ok": true,
+      "ms": 87
+    },
+    {
+      "time": "2026-12-11T10:41:35.176Z",
+      "command": "adb -s R5***99 shell settings get global http_proxy",
+      "ok": true,
+      "ms": 86
+    },
+    {
+      "time": "2026-12-11T10:41:35.263Z",
+      "command": "adb -s R5***99 shell settings get global private_dns_mode",
+      "ok": true,
+      "ms": 87
+    },
+    {
+      "time": "2026-12-11T10:41:35.353Z",
+      "command": "adb -s R5***99 shell settings get global private_dns_specifier",
+      "ok": true,
+      "ms": 90
+    },
+    {
+      "time": "2026-12-11T10:41:35.458Z",
+      "command": "adb -s R5***99 shell ls /data/misc/user/0/cacerts-added",
+      "ok": true,
+      "ms": 105
+    },
+    {
+      "time": "2026-12-11T10:41:35.543Z",
+      "command": "adb -s R5***99 shell dumpsys connectivity",
+      "ok": true,
+      "ms": 85
+    },
+    {
+      "time": "2026-12-11T10:41:35.629Z",
+      "command": "adb -s R5***99 shell settings get secure location_mode",
+      "ok": true,
+      "ms": 86
+    },
+    {
+      "time": "2026-12-11T10:41:35.717Z",
+      "command": "adb -s R5***99 shell appops query-op MOCK_LOCATION allow",
+      "ok": true,
+      "ms": 88
+    },
+    {
+      "time": "2026-12-11T10:41:35.811Z",
+      "command": "adb -s R5***99 shell cmd appops query-op MOCK_LOCATION allow",
+      "ok": true,
+      "ms": 94
+    },
+    {
+      "time": "2026-12-11T10:41:35.898Z",
+      "command": "adb -s R5***99 shell ls -d /system/xbin/su /system/bin/su /sbin/su /system/app/Superuser.apk /data/adb/magisk 2>/dev/null",
+      "ok": true,
+      "ms": 87
+    },
+    {
+      "time": "2026-12-11T10:41:35.989Z",
+      "command": "adb -s R5***99 shell cat /proc/mounts",
+      "ok": true,
+      "ms": 91
+    },
+    {
+      "time": "2026-12-11T10:41:36.075Z",
+      "command": "adb -s R5***99 shell ls /storage",
+      "ok": true,
+      "ms": 84
+    },
+    {
+      "time": "2026-12-11T10:41:36.165Z",
+      "command": "adb -s R5***99 shell ls /storage/emulated",
+      "ok": true,
+      "ms": 89
+    },
+    {
+      "time": "2026-12-11T10:41:36.250Z",
+      "command": "adb -s R5***99 shell find /sdcard -type f -exec ls -ln {} + 2>/dev/null | head -n 60000",
+      "ok": true,
+      "ms": 84
+    },
+    {
+      "time": "2026-12-11T10:41:36.343Z",
+      "command": "adb -s R5***99 shell find /storage/emulated/10 -type f -exec ls -ln {} + 2>/dev/null | head -n 59968",
+      "ok": true,
+      "ms": 92
+    },
+    {
+      "time": "2026-12-11T10:41:36.442Z",
+      "command": "adb -s R5***99 shell find /storage/1234-ABCD -type f -exec ls -ln {} + 2>/dev/null | head -n 59967",
+      "ok": true,
+      "ms": 99
+    },
+    {
+      "time": "2026-12-11T10:41:36.530Z",
+      "command": "adb -s R5***99 shell find /data/local/tmp -type f -exec ls -ln {} + 2>/dev/null | head -n 59964",
+      "ok": true,
+      "ms": 88
+    },
+    {
+      "time": "2026-12-11T10:41:36.617Z",
+      "command": "adb -s R5***99 shell content query --uri content://media/external/file --projection _data:_size:date_modified 2>/dev/null | head -n 60000",
+      "ok": true,
+      "ms": 87
+    },
+    {
+      "time": "2026-12-11T10:41:36.704Z",
+      "command": "adb -s R5***99 shell ls /sdcard/Android/data 2>/dev/null | head -n 3",
+      "ok": true,
+      "ms": 86
+    },
+    {
+      "time": "2026-12-11T10:41:36.789Z",
+      "command": "adb -s R5***99 shell ls /sdcard/Android/media 2>/dev/null | head -n 3",
+      "ok": true,
+      "ms": 85
+    },
+    {
+      "time": "2026-12-11T10:41:36.887Z",
+      "command": "adb -s R5***99 shell ls /sdcard/Android/obb 2>/dev/null | head -n 3",
+      "ok": true,
+      "ms": 97
+    },
+    {
+      "time": "2026-12-11T10:41:36.976Z",
+      "command": "adb -s R5***99 shell ls /sdcard/Download 2>/dev/null | head -n 3",
+      "ok": true,
+      "ms": 89
+    },
+    {
+      "time": "2026-12-11T10:41:37.063Z",
+      "command": "adb -s R5***99 shell ls /sdcard/DCIM 2>/dev/null | head -n 3",
+      "ok": true,
+      "ms": 87
+    },
+    {
+      "time": "2026-12-11T10:41:37.145Z",
+      "command": "adb -s R5***99 shell command -v sha256sum",
+      "ok": true,
+      "ms": 79
+    },
+    {
+      "time": "2026-12-11T10:41:37.241Z",
+      "command": "adb -s R5***99 shell sha256sum '/sdcard/Download/SBI-KYC-Update.apk' '/sdcard/WhatsApp/Media/family-photo.jpg.apk' '/sdcard/.hidden/run.sh' '/sdcard/Download/old-app.apk' '/data/local/tmp/payload.apk' 2>/dev/null",
+      "ok": true,
+      "ms": 92
+    },
+    {
+      "time": "2026-12-11T10:41:37.332Z",
+      "command": "adb -s R5***99 shell sha256sum '/sdcard/DCIM/Camera/VID_2026.mp4' '/sdcard/WhatsApp/Media/WhatsApp Video/VID_2026.mp4' '/sdcard/Download/VID_2026 (1).mp4' '/storage/1234-ABCD/Backup/birthday-final.mp4' '/sdcard/DCIM/शादी-वीडियो.mp4' '/sdcard/Download/शादी-वीडियो (1).mp4' '/sdcard/Download/how to install app.mp4' '/sdcard/DCIM/Camera/IMG_1001.jpg' '/sdcard/Pictures/IMG_1001.jpg' '/storage/1234-ABCD/DCIM/IMG_1001 (1).jpg' '/sdcard/DCIM/Camera/IMG_1002.jpg' '/sdcard/Movies/movie [1080p].mkv' '/sdcard/Documents/report-a.pdf' '/sdcard/Documents/report-b.pdf' 2>/dev/null",
+      "ok": true,
+      "ms": 89
+    },
+    {
+      "time": "2026-12-11T10:41:37.421Z",
+      "command": "adb -s R5***99 shell tail -c +1 '/sdcard/DCIM/Camera/VID_2026.mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +8388609 '/sdcard/DCIM/Camera/VID_2026.mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +16777217 '/sdcard/DCIM/Camera/VID_2026.mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +25165825 '/sdcard/DCIM/Camera/VID_2026.mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +33554433 '/sdcard/DCIM/Camera/VID_2026.mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +41943041 '/sdcard/DCIM/Camera/VID_2026.mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +50331649 '/sdcard/DCIM/Camera/VID_2026.mp4' 2>/dev/null | head -c 65536 | sha256sum",
+      "ok": true,
+      "ms": 83
+    },
+    {
+      "time": "2026-12-11T10:41:37.507Z",
+      "command": "adb -s R5***99 shell tail -c +1 '/sdcard/WhatsApp/Media/WhatsApp Video/VID_2026.mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +8388609 '/sdcard/WhatsApp/Media/WhatsApp Video/VID_2026.mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +16777217 '/sdcard/WhatsApp/Media/WhatsApp Video/VID_2026.mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +25165825 '/sdcard/WhatsApp/Media/WhatsApp Video/VID_2026.mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +33554433 '/sdcard/WhatsApp/Media/WhatsApp Video/VID_2026.mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +41943041 '/sdcard/WhatsApp/Media/WhatsApp Video/VID_2026.mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +50331649 '/sdcard/WhatsApp/Media/WhatsApp Video/VID_2026.mp4' 2>/dev/null | head -c 65536 | sha256sum",
+      "ok": true,
+      "ms": 85
+    },
+    {
+      "time": "2026-12-11T10:41:37.591Z",
+      "command": "adb -s R5***99 shell tail -c +1 '/sdcard/Download/VID_2026 (1).mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +8388609 '/sdcard/Download/VID_2026 (1).mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +16777217 '/sdcard/Download/VID_2026 (1).mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +25165825 '/sdcard/Download/VID_2026 (1).mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +33554433 '/sdcard/Download/VID_2026 (1).mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +41943041 '/sdcard/Download/VID_2026 (1).mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +50331649 '/sdcard/Download/VID_2026 (1).mp4' 2>/dev/null | head -c 65536 | sha256sum",
+      "ok": true,
+      "ms": 84
+    },
+    {
+      "time": "2026-12-11T10:41:37.673Z",
+      "command": "adb -s R5***99 shell tail -c +1 '/storage/1234-ABCD/Backup/birthday-final.mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +8388609 '/storage/1234-ABCD/Backup/birthday-final.mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +16777217 '/storage/1234-ABCD/Backup/birthday-final.mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +25165825 '/storage/1234-ABCD/Backup/birthday-final.mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +33554433 '/storage/1234-ABCD/Backup/birthday-final.mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +41943041 '/storage/1234-ABCD/Backup/birthday-final.mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +50331649 '/storage/1234-ABCD/Backup/birthday-final.mp4' 2>/dev/null | head -c 65536 | sha256sum",
+      "ok": true,
+      "ms": 82
+    },
+    {
+      "time": "2026-12-11T10:41:37.763Z",
+      "command": "adb -s R5***99 shell tail -c +1 '/sdcard/Movies/trip.mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +4194305 '/sdcard/Movies/trip.mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +8388609 '/sdcard/Movies/trip.mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +12582913 '/sdcard/Movies/trip.mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +16777217 '/sdcard/Movies/trip.mp4' 2>/dev/null | head -c 65536 | sha256sum",
+      "ok": true,
+      "ms": 90
+    },
+    {
+      "time": "2026-12-11T10:41:37.860Z",
+      "command": "adb -s R5***99 shell tail -c +1 '/sdcard/Download/trip-trimmed.mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +4194305 '/sdcard/Download/trip-trimmed.mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +8388609 '/sdcard/Download/trip-trimmed.mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +12582913 '/sdcard/Download/trip-trimmed.mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +16777217 '/sdcard/Download/trip-trimmed.mp4' 2>/dev/null | head -c 65536 | sha256sum",
+      "ok": true,
+      "ms": 96
+    },
+    {
+      "time": "2026-12-11T10:41:37.950Z",
+      "command": "adb -s R5***99 shell tail -c +1 '/data/local/tmp/payload.apk' 2>/dev/null | head -c 65536 | sha256sum; tail -c +1048577 '/data/local/tmp/payload.apk' 2>/dev/null | head -c 65536 | sha256sum; tail -c +2097153 '/data/local/tmp/payload.apk' 2>/dev/null | head -c 65536 | sha256sum; tail -c +3145729 '/data/local/tmp/payload.apk' 2>/dev/null | head -c 65536 | sha256sum; tail -c +4194305 '/data/local/tmp/payload.apk' 2>/dev/null | head -c 65536 | sha256sum; tail -c +5242881 '/data/local/tmp/payload.apk' 2>/dev/null | head -c 65536 | sha256sum; tail -c +6291457 '/data/local/tmp/payload.apk' 2>/dev/null | head -c 65536 | sha256sum",
+      "ok": true,
+      "ms": 90
+    },
+    {
+      "time": "2026-12-11T10:41:38.041Z",
+      "command": "adb -s R5***99 shell tail -c +1 '/sdcard/WhatsApp/Media/family-photo.jpg.apk' 2>/dev/null | head -c 65536 | sha256sum; tail -c +1048577 '/sdcard/WhatsApp/Media/family-photo.jpg.apk' 2>/dev/null | head -c 65536 | sha256sum; tail -c +2097153 '/sdcard/WhatsApp/Media/family-photo.jpg.apk' 2>/dev/null | head -c 65536 | sha256sum; tail -c +3145729 '/sdcard/WhatsApp/Media/family-photo.jpg.apk' 2>/dev/null | head -c 65536 | sha256sum; tail -c +4194305 '/sdcard/WhatsApp/Media/family-photo.jpg.apk' 2>/dev/null | head -c 65536 | sha256sum; tail -c +5242881 '/sdcard/WhatsApp/Media/family-photo.jpg.apk' 2>/dev/null | head -c 65536 | sha256sum",
+      "ok": true,
+      "ms": 91
+    },
+    {
+      "time": "2026-12-11T10:41:38.125Z",
+      "command": "adb -s R5***99 shell tail -c +1 '/sdcard/DCIM/शादी-वीडियो.mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +524289 '/sdcard/DCIM/शादी-वीडियो.mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +1048577 '/sdcard/DCIM/शादी-वीडियो.mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +1572865 '/sdcard/DCIM/शादी-वीडियो.mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +2097153 '/sdcard/DCIM/शादी-वीडियो.mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +2621441 '/sdcard/DCIM/शादी-वीडियो.mp4' 2>/dev/null | head -c 65536 | sha256sum",
+      "ok": true,
+      "ms": 84
+    },
+    {
+      "time": "2026-12-11T10:41:38.213Z",
+      "command": "adb -s R5***99 shell tail -c +1 '/sdcard/Download/शादी-वीडियो (1).mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +524289 '/sdcard/Download/शादी-वीडियो (1).mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +1048577 '/sdcard/Download/शादी-वीडियो (1).mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +1572865 '/sdcard/Download/शादी-वीडियो (1).mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +2097153 '/sdcard/Download/शादी-वीडियो (1).mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +2621441 '/sdcard/Download/शादी-वीडियो (1).mp4' 2>/dev/null | head -c 65536 | sha256sum",
+      "ok": true,
+      "ms": 88
+    },
+    {
+      "time": "2026-12-11T10:41:38.305Z",
+      "command": "adb -s R5***99 shell tail -c +1 '/sdcard/Download/how to install app.mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +524289 '/sdcard/Download/how to install app.mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +1048577 '/sdcard/Download/how to install app.mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +1572865 '/sdcard/Download/how to install app.mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +2097153 '/sdcard/Download/how to install app.mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +2621441 '/sdcard/Download/how to install app.mp4' 2>/dev/null | head -c 65536 | sha256sum",
+      "ok": true,
+      "ms": 91
+    },
+    {
+      "time": "2026-12-11T10:41:38.390Z",
+      "command": "adb -s R5***99 shell tail -c +1 '/sdcard/Download/bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-file.mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +524289 '/sdcard/Download/bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-file.mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +1048577 '/sdcard/Download/bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-file.mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +1572865 '/sdcard/Download/bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-file.mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +2097153 '/sdcard/Download/bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-file.mp4' 2>/dev/null | head -c 65536 | sha256sum; tail -c +2621441 '/sdcard/Download/bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-bahut-lamba-naam-file.mp4' 2>/dev/null | head -c 65536 | sha256sum",
+      "ok": true,
+      "ms": 85
+    },
+    {
+      "time": "2026-12-11T10:41:38.482Z",
+      "command": "adb -s R5***99 shell tail -c +1 '/sdcard/DCIM/Camera/IMG_1001.jpg' 2>/dev/null | head -c 65536 | sha256sum; tail -c +524289 '/sdcard/DCIM/Camera/IMG_1001.jpg' 2>/dev/null | head -c 65536 | sha256sum; tail -c +1048577 '/sdcard/DCIM/Camera/IMG_1001.jpg' 2>/dev/null | head -c 65536 | sha256sum; tail -c +1572865 '/sdcard/DCIM/Camera/IMG_1001.jpg' 2>/dev/null | head -c 65536 | sha256sum; tail -c +2097153 '/sdcard/DCIM/Camera/IMG_1001.jpg' 2>/dev/null | head -c 65536 | sha256sum",
+      "ok": true,
+      "ms": 92
+    },
+    {
+      "time": "2026-12-11T10:41:38.571Z",
+      "command": "adb -s R5***99 shell tail -c +1 '/sdcard/Pictures/IMG_1001.jpg' 2>/dev/null | head -c 65536 | sha256sum; tail -c +524289 '/sdcard/Pictures/IMG_1001.jpg' 2>/dev/null | head -c 65536 | sha256sum; tail -c +1048577 '/sdcard/Pictures/IMG_1001.jpg' 2>/dev/null | head -c 65536 | sha256sum; tail -c +1572865 '/sdcard/Pictures/IMG_1001.jpg' 2>/dev/null | head -c 65536 | sha256sum; tail -c +2097153 '/sdcard/Pictures/IMG_1001.jpg' 2>/dev/null | head -c 65536 | sha256sum",
+      "ok": true,
+      "ms": 89
+    },
+    {
+      "time": "2026-12-11T10:41:38.656Z",
+      "command": "adb -s R5***99 shell tail -c +1 '/storage/1234-ABCD/DCIM/IMG_1001 (1).jpg' 2>/dev/null | head -c 65536 | sha256sum; tail -c +524289 '/storage/1234-ABCD/DCIM/IMG_1001 (1).jpg' 2>/dev/null | head -c 65536 | sha256sum; tail -c +1048577 '/storage/1234-ABCD/DCIM/IMG_1001 (1).jpg' 2>/dev/null | head -c 65536 | sha256sum; tail -c +1572865 '/storage/1234-ABCD/DCIM/IMG_1001 (1).jpg' 2>/dev/null | head -c 65536 | sha256sum; tail -c +2097153 '/storage/1234-ABCD/DCIM/IMG_1001 (1).jpg' 2>/dev/null | head -c 65536 | sha256sum",
+      "ok": true,
+      "ms": 85
+    },
+    {
+      "time": "2026-12-11T10:41:38.747Z",
+      "command": "adb -s R5***99 shell tail -c +1 '/sdcard/Documents/report-a.pdf' 2>/dev/null | head -c 65536 | sha256sum; tail -c +262145 '/sdcard/Documents/report-a.pdf' 2>/dev/null | head -c 65536 | sha256sum; tail -c +524289 '/sdcard/Documents/report-a.pdf' 2>/dev/null | head -c 65536 | sha256sum; tail -c +786433 '/sdcard/Documents/report-a.pdf' 2>/dev/null | head -c 65536 | sha256sum",
+      "ok": true,
+      "ms": 91
+    },
+    {
+      "time": "2026-12-11T10:41:38.837Z",
+      "command": "adb -s R5***99 shell tail -c +1 '/sdcard/Documents/report-b.pdf' 2>/dev/null | head -c 65536 | sha256sum; tail -c +262145 '/sdcard/Documents/report-b.pdf' 2>/dev/null | head -c 65536 | sha256sum; tail -c +524289 '/sdcard/Documents/report-b.pdf' 2>/dev/null | head -c 65536 | sha256sum; tail -c +786433 '/sdcard/Documents/report-b.pdf' 2>/dev/null | head -c 65536 | sha256sum",
+      "ok": true,
+      "ms": 90
+    },
+    {
+      "time": "2026-12-11T10:41:38.930Z",
+      "command": "adb -s R5***99 shell tail -c +1 '/storage/emulated/10/Download/work-notes.pdf' 2>/dev/null | head -c 65536 | sha256sum; tail -c +262145 '/storage/emulated/10/Download/work-notes.pdf' 2>/dev/null | head -c 65536 | sha256sum; tail -c +524289 '/storage/emulated/10/Download/work-notes.pdf' 2>/dev/null | head -c 65536 | sha256sum; tail -c +786433 '/storage/emulated/10/Download/work-notes.pdf' 2>/dev/null | head -c 65536 | sha256sum",
+      "ok": true,
+      "ms": 93
+    },
+    {
+      "time": "2026-12-11T10:41:39.010Z",
+      "command": "adb -s R5***99 shell tail -c +1 '/sdcard/Download/Invoice (1).pdf' 2>/dev/null | head -c 65536 | sha256sum; tail -c +262145 '/sdcard/Download/Invoice (1).pdf' 2>/dev/null | head -c 65536 | sha256sum; tail -c +524289 '/sdcard/Download/Invoice (1).pdf' 2>/dev/null | head -c 65536 | sha256sum; tail -c +786433 '/sdcard/Download/Invoice (1).pdf' 2>/dev/null | head -c 65536 | sha256sum",
+      "ok": true,
+      "ms": 80
+    },
+    {
+      "time": "2026-12-11T10:41:39.099Z",
+      "command": "adb -s R5***99 shell tail -c +1 '/sdcard/Documents/Invoice.pdf' 2>/dev/null | head -c 65536 | sha256sum; tail -c +262145 '/sdcard/Documents/Invoice.pdf' 2>/dev/null | head -c 65536 | sha256sum; tail -c +524289 '/sdcard/Documents/Invoice.pdf' 2>/dev/null | head -c 65536 | sha256sum; tail -c +786433 '/sdcard/Documents/Invoice.pdf' 2>/dev/null | head -c 65536 | sha256sum",
+      "ok": true,
+      "ms": 89
+    },
+    {
+      "time": "2026-12-11T10:41:39.187Z",
+      "command": "adb -s R5***99 shell tail -c +1 '/sdcard/Documents/aadhaar-notes.pdf' 2>/dev/null | head -c 65536 | sha256sum; tail -c +262145 '/sdcard/Documents/aadhaar-notes.pdf' 2>/dev/null | head -c 65536 | sha256sum; tail -c +524289 '/sdcard/Documents/aadhaar-notes.pdf' 2>/dev/null | head -c 65536 | sha256sum",
+      "ok": true,
+      "ms": 87
+    },
+    {
+      "time": "2026-12-11T10:41:39.279Z",
+      "command": "adb -s R5***99 shell tail -c +1 '/sdcard/Documents/contract-finl.pdf' 2>/dev/null | head -c 65536 | sha256sum; tail -c +262145 '/sdcard/Documents/contract-finl.pdf' 2>/dev/null | head -c 65536 | sha256sum; tail -c +524289 '/sdcard/Documents/contract-finl.pdf' 2>/dev/null | head -c 65536 | sha256sum",
+      "ok": true,
+      "ms": 92
+    },
+    {
+      "time": "2026-12-11T10:41:39.363Z",
+      "command": "adb -s R5***99 shell tail -c +1 '/sdcard/Documents/contract-final.pdf' 2>/dev/null | head -c 65536 | sha256sum; tail -c +262145 '/sdcard/Documents/contract-final.pdf' 2>/dev/null | head -c 65536 | sha256sum; tail -c +524289 '/sdcard/Documents/contract-final.pdf' 2>/dev/null | head -c 65536 | sha256sum",
+      "ok": true,
+      "ms": 84
+    },
+    {
+      "time": "2026-12-11T10:41:39.457Z",
+      "command": "adb -s R5***99 shell dumpsys activity activities",
+      "ok": true,
+      "ms": 92
+    },
+    {
+      "time": "2026-12-11T10:41:39.543Z",
+      "command": "adb -s R5***99 shell dumpsys activity services",
+      "ok": true,
+      "ms": 86
+    },
+    {
+      "time": "2026-12-11T10:41:39.630Z",
+      "command": "adb -s R5***99 shell ps -A -o PID,ELAPSED,NAME",
+      "ok": false,
+      "ms": 86,
+      "reason": "sh: ps: not found"
+    },
+    {
+      "time": "2026-12-11T10:41:39.717Z",
+      "command": "adb -s R5***99 shell ps -A -o PID,ETIME,NAME",
+      "ok": true,
+      "ms": 86
+    },
+    {
+      "time": "2026-12-11T10:41:39.809Z",
+      "command": "adb -s R5***99 shell dumpsys power",
+      "ok": true,
+      "ms": 91
+    },
+    {
+      "time": "2026-12-11T10:41:39.895Z",
+      "command": "adb -s R5***99 shell dumpsys jobscheduler",
+      "ok": true,
+      "ms": 86
+    },
+    {
+      "time": "2026-12-11T10:41:39.979Z",
+      "command": "adb -s R5***99 shell dumpsys alarm",
+      "ok": true,
+      "ms": 84
+    },
+    {
+      "time": "2026-12-11T10:41:40.062Z",
+      "command": "adb -s R5***99 shell dumpsys usagestats",
+      "ok": true,
+      "ms": 83
+    },
+    {
+      "time": "2026-12-11T10:41:40.145Z",
+      "command": "adb -s R5***99 shell dumpsys cpuinfo",
+      "ok": true,
+      "ms": 82
+    },
+    {
+      "time": "2026-12-11T10:41:40.232Z",
+      "command": "adb -s R5***99 shell dumpsys meminfo",
+      "ok": true,
+      "ms": 86
+    },
+    {
+      "time": "2026-12-11T10:41:40.318Z",
+      "command": "adb -s R5***99 shell dumpsys diskstats",
+      "ok": true,
+      "ms": 86
+    },
+    {
+      "time": "2026-12-11T10:41:40.418Z",
+      "command": "adb -s R5***99 shell dumpsys netstats",
+      "ok": true,
+      "ms": 100
+    },
+    {
+      "time": "2026-12-11T10:41:40.504Z",
+      "command": "adb -s R5***99 shell settings get system screen_brightness",
+      "ok": true,
+      "ms": 86
+    },
+    {
+      "time": "2026-12-11T10:41:40.586Z",
+      "command": "adb -s R5***99 shell dumpsys batterystats --charged",
+      "ok": true,
+      "ms": 81
+    },
+    {
+      "time": "2026-12-11T10:41:40.667Z",
+      "command": "adb -s R5***99 shell ss -tuln",
+      "ok": true,
+      "ms": 79
+    },
+    {
+      "time": "2026-12-11T10:41:40.749Z",
+      "command": "adb -s R5***99 shell ls /data/anr",
+      "ok": false,
+      "ms": 81,
+      "reason": "/data/anr: Permission denied"
+    }
+  ],
+  "limitations": [
+    "Bina root ke /data/data (app-private data) aur kuch system hisse Android kisi ko nahi padhne deta. Internal + SD card + USB-OTG + doosre profiles ki shared storage + MediaStore scan hota hai; --root sirf pehle-se-rooted phone par path/size deta hai. Ye tool phone ko root/exploit/lock-bypass kabhi nahi karta.",
+    "Similar-content chunk hash se banta hai: resize/recompress ki hui photo ya re-encode video nahi pakdi jaati (uske liye photos PC par copy karni padti, jo privacy ke liye nahi karte).",
+    "Bluetooth se ADB scan possible hi nahi hai (Android me aisa transport nahi hai) — non-wired raasta Wi-Fi hai.",
+    "Malware check heuristic hai (installer + permissions + known indicators). Antivirus guarantee nahi hai.",
+    "Hardware \"detected/responding\" check hota hai. Camera photo, mic, speaker, touch jaise physical test haath se karne padte hain.",
+    "Batterystats/usage ke number Android ke estimate hain aur OEM ke hisaab se badalte hain.",
+    "Purane Android par kai commands hote hi nahi — wo hisse Untested + reason ke saath aate hain, jhootha pass nahi."
+  ]
+}

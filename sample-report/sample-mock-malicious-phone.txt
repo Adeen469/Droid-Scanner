@@ -1,0 +1,469 @@
+==========================================================================
+DROID SCANNER v2.0.0 — DEEP SCAN
+==========================================================================
+Device : SM-S918B  (serial R5***99)
+Time   : 2026-12-11T10:41:40.750Z
+Verdict: HIGH RISK   Score: 45/100
+Critical cheez mili hai. Neeche ke critical findings pehle theek karo, tab tak banking/UPI is phone par mat karo.
+
+Category scores: Device 88 | Hardware 100 | Apps & malware 57 | System security 47 | Files 57 | Duplicates 100 | Background & battery 88 | Runtime & network 75
+Findings: info 6, high 5, untested 3, low 5, critical 4, medium 3
+
+--------------------------------------------------------------------------
+FINDINGS (pehle critical)
+--------------------------------------------------------------------------
+[CRITICAL] (Apps & malware) Risky app: com.sbi.kyc.update (risk 100/100)
+    Play Store se nahi aaya (unknown / sideloaded (APK)); Accessibility service ON hai (screen padh sakta hai, taps kar sakta hai); Device admin hai (uninstall rok sakta hai, phone wipe/lock kar sakta hai); Notification listener hai (saari notifications/OTP padh sakta hai); "Display over other apps" allowed hai (nakli login screen dikha sakta hai); SMS/OTP padhne ki permission; SMS bhej sakta hai (paid SMS fraud); Doosre APK install kar sakta hai; Mic + precise location dono; Saari files ka full access; DEBUGGABLE build (release app me nahi hona chahiye); DANGER COMBO: Accessibility + SMS + Overlay — banking/UPI trojan ka classic pattern; Pichhle 3 din me sideload hua
+    Fix: Agar ye app tumne jaan-bujh kar nahi lagaya: pehle internet band karo, Settings > Accessibility / Device admin se iski power hatao, phir uninstall karo, phir doosre saaf phone/PC se bank + email password badlo. Banking apps ke liye bank ko inform karo.
+[CRITICAL] (System security) ADB over Wi-Fi/network ON hai (port 5555)
+    Same Wi-Fi par koi bhi phone ka shell le sakta hai agar authorization mili hui hai.
+    Fix: Developer options me "Wireless debugging / ADB over network" turant band karo, phone restart karo.
+[CRITICAL] (Files) 1 double-extension file(s) (photo ke bhesh me executable)
+    /sdcard/WhatsApp/Media/family-photo.jpg.apk
+    Fix: Inhe kholo mat. Phone ke file manager se delete karo; jisne bheja use block/report karo.
+[CRITICAL] (Runtime & network) Port 5555/tcp network par khula hai
+    5555 = ADB over network. Same Wi-Fi wala phone ka shell le sakta hai.
+    Fix: Wireless debugging band karo, anjaan apps check karo, phone restart karke dubara scan karo.
+[HIGH] (Device) Bootloader unlocked (verified boot: orange)
+    Anyone with the phone in hand can flash modified software; many banking apps will refuse to run.
+    Fix: Agar tumne khud unlock nahi kiya, ye serious hai — data backup lo, stock firmware + bootloader lock kisi trusted service centre se karwao. Khud kiya tha to risk samajh ke rakho.
+[HIGH] (Apps & malware) Risky app: com.topjohnwu.magisk (risk 70/100)
+    Play Store se nahi aaya (unknown / sideloaded (APK)); Doosre APK install kar sakta hai; Known indicator: root tool (Magisk)
+    Fix: Agar ye app tumne jaan-bujh kar nahi lagaya: pehle internet band karo, Settings > Accessibility / Device admin se iski power hatao, phir uninstall karo, phir doosre saaf phone/PC se bank + email password badlo. Banking apps ke liye bank ko inform karo.
+[HIGH] (System security) 1 user CA certificate(s) installed
+    User CA = HTTPS traffic beech me padha ja sakta hai (mitm). Office/college ka ho sakta hai, ya malware ka.
+    Fix: Settings > Security > Encryption & credentials > User credentials dekho; anjaan certificate hatao.
+[HIGH] (System security) Root ke nishaan mile: /system/bin/su, /data/adb/magisk
+    Rooted phone par app sandbox todi ja sakti hai; banking apps aksar block karte hain.
+    Fix: Khud root nahi kiya tha to phone trusted nahi hai — stock firmware re-flash karwao.
+[HIGH] (Files) 1 scam-style APK/executable (KYC/bank/refund/remote-access naam)
+    /sdcard/Download/SBI-KYC-Update.apk  sha256:2ae903ce035f9b51…
+    Fix: Bank/KYC kabhi APK nahi bhejta. Delete karo; install kiya tha to Apps section dekho aur bank password badlo.
+[MEDIUM] (Files) 1 script/executable file(s) storage me
+    /sdcard/.hidden/run.sh
+    Fix: Pehchante nahi ho to delete karo.
+[MEDIUM] (Background & battery) Ek app CPU kha raha hai: com.instagram.android (32%)
+    Itna CPU lagataar = garam phone + tez battery drain; kabhi-kabhi mining/malware bhi.
+    Fix: App pehchante ho to update/restart karo; anjaan hai to uninstall karke dubara scan karo.
+[MEDIUM] (Background & battery) Wakelock 1 ghante se zyada se pakda hua: com.instagram.android
+    com.instagram.android:VideoWakeLock — 2 ghante 15 min
+    Fix: Us app ki battery setting Restricted karo ya uninstall karo; phone restart se temporary saaf ho jata hai.
+[LOW] (Apps & malware) 2 user profiles on this phone
+    0:Owner, 10:Work profile — work profile / cloned apps / doosra user ho sakta hai. Doosre profile ke apps ADB se poore nahi dikhte.
+    Fix: Settings > Users / Work profile check karo; jo profile tumne nahi banaya, use hatao.
+[LOW] (Apps & malware) Risky app: com.free.vpn.proxy (risk 25/100)
+    Play Store se nahi aaya (manual APK install); Disabled/hidden state me hai
+    Fix: App pehchante ho aur kaam ka hai to theek; nahi pehchante to uninstall karo. Permissions Settings > Apps me kam karo.
+[LOW] (Apps & malware) 3 app(s) Play Store ke bahar se aaye
+    com.sbi.kyc.update, com.topjohnwu.magisk, com.free.vpn.proxy
+    Fix: Har sideloaded app ko pehchano. WhatsApp/Telegram/browser se aaya APK jo bank/KYC/update bolta ho — turant hatao.
+[LOW] (System security) USB debugging ON hai (is scan ke liye chahiye tha)
+    Scan ke baad band karna best hai — public charging / unknown PC risk khatam.
+    Fix: Scan khatam hone ke baad: Settings > Developer options > USB debugging OFF. "Revoke USB debugging authorizations" bhi dabao.
+[LOW] (System security) VPN abhi active hai
+    Saara traffic VPN provider se ja raha hai.
+    Fix: Apna bharosemand VPN hai to theek; free anjaan VPN banking ke time band rakho.
+[INFO] (Device) Security patch is recent (2026-11-11)
+[INFO] (Device) SELinux: Enforcing
+[INFO] (Duplicates) 3 confirmed duplicate group(s) — 157 MB waste ho raha hai
+    VID_2026.mp4 / VID_2026 (1).mp4 / birthday-final.mp4 × 4 (50.0 MB each, waste 150 MB)
+    IMG_1001.jpg / IMG_1001 (1).jpg × 3 (2.3 MB each, waste 4.6 MB)
+    शादी-वीडियो.mp4 / शादी-वीडियो (1).mp4 × 2 (2.9 MB each, waste 2.9 MB)
+    Fix: Report ke Duplicates section me har group ke saare path hain. Tool delete nahi karega — khud decide karke phone se hatao.
+[INFO] (Duplicates) 5 similar-naam group(s) (content same/alag report me label hai)
+    VID_2026.mp4 / VID_2026 (1).mp4 — Content BILKUL SAME hai (confirmed duplicate)
+    IMG_1001.jpg / IMG_1001 (1).jpg — Content BILKUL SAME hai (confirmed duplicate)
+    report-a.pdf / report-b.pdf — Naam similar hai lekin content ALAG hai
+    Invoice.pdf / Invoice (1).pdf — Naam similar hai lekin content ALAG hai
+    contract-final.pdf / contract-finl.pdf — Naam similar hai lekin content ALAG hai
+    Fix: Jahan "content ALAG" likha hai wahan bina khole delete mat karna — naam same hone ka matlab file same nahi.
+[INFO] (Duplicates) 1 similar-content jodi(yan) — trim/edit ki hui copies lagti hain
+    80% same: /sdcard/Download/trip-trimmed.mp4  ~  /sdcard/Movies/trip.mp4
+    Fix: Ye exact duplicate NAHI hain. Dono khol kar khud verify karo, phir jo nahi chahiye use hatao.
+[INFO] (Background & battery) Battery drain ki main wajah: com.instagram.android
+    1. com.instagram.android — Android ka estimate: ~820 mAh khaya ( cpu=520 wifi=140 screen=160 ); abhi CPU ka 32% le raha hai; wakelock pakda hua hai (com.instagram.android:VideoWakeLock, 2 ghante 15 min se) — phone deep-sleep nahi ja pata; background service 9 ghante 30 min se chal rahi hai (.push.PushService); screen par sabse zyada time: 5 ghante 30 min; 14 background jobs schedule kiye hue hain
+    2. com.sbi.kyc.update — Android ka estimate: ~260 mAh khaya ( cpu=180 gps=50 wifi=30 ); abhi CPU ka 8% le raha hai; wakelock pakda hua hai (com.sbi.kyc.update:Sync, 1 ghante 40 min se) — phone deep-sleep nahi ja pata; background service 7 ghante 15 min se chal rahi hai (.SyncService)
+    3. com.whatsapp — Android ka estimate: ~310 mAh khaya ( cpu=140 wifi=90 ); abhi CPU ka 5% le raha hai; background service 2 din 4 ghante se chal rahi hai (.messaging.MessageService); screen par sabse zyada time: 3 ghante 0 min
+    4. com.google.android.youtube — Android ka estimate: ~190 mAh khaya ( cpu=90 screen=100 ); screen par sabse zyada time: 2 ghante 0 min
+    Fix: Settings > Apps > ye app > Battery > "Restricted" karo. Kaam ka nahi hai to uninstall. Social/video app hai to background data + notifications kam karo, aur app update karo (purane version me drain bugs hote hain).
+[UNTESTED] (Hardware) Physical hardware tests (camera photo, mic, speaker, touch areas, buttons, vibration, charging speed)
+    Reason: USB/ADB se sirf ye pata chalta hai ki hardware system ko dikh raha hai aur respond kar raha hai. Asli physical test ke liye phone haath me lekar test karna padega (camera se photo, voice note, touch drawing) — ye tool jhootha "pass" nahi dega
+[UNTESTED] (Files) App-private data (/data/data)
+    Reason: Bina root ke Android kisi ko bhi ye nahi padhne deta — ye security feature hai. Phone pehle se rooted hai to --root se sirf path/size dikh sakta hai; ye tool root/exploit use nahi karta. Poora sach Access section me hai
+[UNTESTED] (Runtime & network) Crash/ANR history
+    Reason: Android /data/anr ko ADB se padhne nahi deta (normal hai)
+
+--------------------------------------------------------------------------
+DEVICE
+--------------------------------------------------------------------------
+  brand: samsung
+  manufacturer: samsung
+  model: SM-S918B
+  deviceCodename: dm3q
+  androidVersion: 14
+  apiLevel: 34
+  securityPatch: 2026-11-11
+  buildId: UP1A.231005.007
+  fingerprint: samsung/dm3q/dm3q:14/UP1A.231005.007/S918B:user/release-keys
+  buildType: user
+  buildTags: release-keys
+  abi: arm64-v8a
+  abiList: arm64-v8a,armeabi-v7a,armeabi
+  soc: SM8550
+  socManufacturer: QTI
+  bootloader: S918BXXU1
+  verifiedBootState: orange
+  vbmetaDeviceState: unlocked
+  encryption: encrypted
+  encryptionType: file
+  selinux: Enforcing
+  uptimeHours: 120
+  serial: R5***99
+  securityPatchAgeMonths: 1
+
+--------------------------------------------------------------------------
+HARDWARE (detected/responding via system)
+--------------------------------------------------------------------------
+  detected.cpu: true
+  detected.ram: true
+  detected.storage: true
+  detected.battery: true
+  detected.display: true
+  detected.sensors: true
+  detected.cameras: true
+  detected.features: true
+  detected.input: true
+  detected.audioService: true
+  detected.usb: true
+  detected.sim: true
+  note: Detected/responding via Android system services. Physical tests (photo quality, mic, speaker, touch) need a person holding the phone — marked Untested, never faked.
+  cpu.cores: 8
+  cpu.hardware: Qualcomm Technologies, Inc SM8550
+  cpu.model: ARMv8 Processor
+  cpu.soc: SM8550
+  cpu.maxFreqMHz: 3360
+  ram.totalBytes: 11.0 GB (11776000000 bytes)
+  ram.availableBytes: 4.0 GB (4300800000 bytes)
+  ram.swapTotalBytes: 3.8 GB (4096000000 bytes)
+  battery.levelPercent: 64
+  battery.health: good
+  battery.status: charging
+  battery.temperatureC: 43.5
+  battery.voltageMV: 4123
+  battery.acPowered: false
+  battery.usbPowered: true
+  battery.cycleCount: 412
+  battery.technology: Li-ion
+  display.resolution: 1440x3088
+  display.densityDpi: 560
+  display.refreshHz: 120
+  sensors.count: 10
+  sensors.present: accelerometer, gyroscope, magnetometer, proximity, light, gravity, rotation vector, step counter, pressure, significant motion
+  cameras.count: 4
+  cameras.ids: 0, 1, 2, 3
+  features.nfc: true
+  features.fingerprint: true
+  features.faceUnlock: false
+  features.gps: true
+  features.bluetooth: true
+  features.bluetoothLE: true
+  features.wifi: true
+  features.wifi5GHz: false
+  features.telephony: true
+  features.irBlaster: false
+  features.touchscreen: true
+  features.cameraFlash: true
+  features.cameraFront: true
+  features.microphone: true
+  features.speaker: true
+  features.usbHost: true
+  features.barometer: true
+  features.compass: true
+  features.gyroscope: true
+  features.stepCounter: true
+  features.totalFeatures: 17
+  inputDevices: sec_touchscreen, gpio_keys, hall
+  usb.connected: true
+  usb.configured: true
+  usb.adbEnabled: true
+  thermals.sensors: 3
+  thermals.maxC: 52
+  simState: READY,READY
+  networkType: LTE
+  storage /data: 85.8 GB free / 229 GB
+  storage /system: 977 MB free / 7.6 GB
+  storage /vendor: 488 MB free / 1.9 GB
+
+--------------------------------------------------------------------------
+APPS
+--------------------------------------------------------------------------
+  Third-party: 7 | System: 180 | Sideloaded: 3
+  Accessibility ON: com.sbi.kyc.update
+  Device admins: com.sbi.kyc.update
+  Notification listeners: com.sbi.kyc.update
+  Heuristic scan (installer source + permission combos + known indicators). Ye antivirus guarantee NAHI hai — "flagged" matlab "khud dekho", proven virus nahi.
+  Status: 4 (secured) | 2 (suspicious) | 1 (infected)
+  (secured) = is scan me koi risk nahi mila — ye 100% guarantee NAHI hai, koi tool wo nahi de sakta. (suspicious) = kuch gadbad hai (sideloaded APK, khatarnak permissions, hidden executable) lekin pakka nahi — khud dekho, pehchante ho ya nahi. (infected) = mazboot malicious pattern (banking-trojan combo, stalkerware, photo ke bhesh me APK, KYC/bank scam) — turant action lo, report ke findings padho.
+  [risk 100] com.sbi.kyc.update  (infected)  (unknown / sideloaded (APK), installed 2026-12-08 10:00:00)
+         Play Store se nahi aaya (unknown / sideloaded (APK)); Accessibility service ON hai (screen padh sakta hai, taps kar sakta hai); Device admin hai (uninstall rok sakta hai, phone wipe/lock kar sakta hai); Notification listener hai (saari notifications/OTP padh sakta hai); "Display over other apps" allowed hai (nakli login screen dikha sakta hai); SMS/OTP padhne ki permission; SMS bhej sakta hai (paid SMS fraud); Doosre APK install kar sakta hai; Mic + precise location dono; Saari files ka full access; DEBUGGABLE build (release app me nahi hona chahiye); DANGER COMBO: Accessibility + SMS + Overlay — banking/UPI trojan ka classic pattern; Pichhle 3 din me sideload hua
+  [risk  70] com.topjohnwu.magisk  (suspicious)  (unknown / sideloaded (APK), installed 2026-09-12 10:00:00)
+         Play Store se nahi aaya (unknown / sideloaded (APK)); Doosre APK install kar sakta hai; Known indicator: root tool (Magisk)
+  [risk  25] com.free.vpn.proxy  (suspicious)  (manual APK install, installed 2026-11-21 10:00:00)
+         Play Store se nahi aaya (manual APK install); Disabled/hidden state me hai
+  [risk   0] com.whatsapp  (secured)  (com.android.vending, installed 2025-11-06 10:00:00)
+  [risk   0] com.instagram.android  (secured)  (com.android.vending, installed 2025-11-26 10:00:00)
+  [risk   0] com.google.android.youtube  (secured)  (com.android.vending, installed 2025-07-29 10:00:00)
+  [risk   0] com.spotify.music  (secured)  (com.android.vending, installed 2026-05-25 10:00:00)
+
+--------------------------------------------------------------------------
+SYSTEM SECURITY
+--------------------------------------------------------------------------
+  lockScreenSet: true
+  developerOptions: true
+  usbDebugging: true
+  adbTcpPort: 5555
+  httpProxy: :0
+  privateDnsMode: opportunistic
+  userCaCertificates: 1
+  vpnActive: true
+  locationMode: 3
+  rootBinaries: /system/bin/su, /data/adb/magisk
+  defaultApps.sms: com.google.android.apps.messaging
+  defaultApps.keyboard: com.google.android.inputmethod.latin
+
+--------------------------------------------------------------------------
+FILES
+--------------------------------------------------------------------------
+  Total files listed: 39 | APKs: 4 | Suspicious: 5
+  Sirf metadata (naam/path/size/date) + phone par bana hash. Koi file, photo, message ya document PC par copy/open nahi hua.
+  Status: 34 (secured) | 3 (suspicious) | 2 (infected)
+  (secured) = is scan me koi risk nahi mila — ye 100% guarantee NAHI hai, koi tool wo nahi de sakta. (suspicious) = kuch gadbad hai (sideloaded APK, khatarnak permissions, hidden executable) lekin pakka nahi — khud dekho, pehchante ho ya nahi. (infected) = mazboot malicious pattern (banking-trojan combo, stalkerware, photo ke bhesh me APK, KYC/bank scam) — turant action lo, report ke findings padho.
+  ! /sdcard/Download/SBI-KYC-Update.apk  (infected)  (8.0 MB, 2026-12-08 12:34) — APK file; scam-style naam (KYC/bank/refund/remote-access); Download/WhatsApp/Telegram me APK; pichhle 2 din me aaya
+      hash: 2ae903ce035f9b513e629601fe9dd9ebac584049e4238ad684b5b2310ee45591
+  ! /sdcard/WhatsApp/Media/family-photo.jpg.apk  (infected)  (5.8 MB, 2026-12-09 12:34) — APK file; DOUBLE EXTENSION (photo/document ban kar chhupa executable); Download/WhatsApp/Telegram me APK; pichhle 1 din me aaya
+      hash: f3d725f86de6beb06acca2e363c471971817cb3d16356908d272b85be57c3b63
+  ! /sdcard/.hidden/run.sh  (suspicious)  (43.9 KB, 2026-12-06 12:34) — executable/script (.sh); hidden file/folder; pichhle 4 din me aaya
+      hash: 2fc6b5b77eafbc2c5d86c10c499c529d430f803df4852be106f135bb82dedf26
+  ! /sdcard/Download/old-app.apk  (suspicious)  (14.3 MB, 2026-09-12 12:34) — APK file; Download/WhatsApp/Telegram me APK
+      hash: 544336627709a1ed1a83b5e4044b9e24233b700409ed2c14d072aa07dcd6351b
+  ! /data/local/tmp/payload.apk  (suspicious)  (6.7 MB, 2026-12-10 12:34) — APK file; pichhle 0 din me aaya
+      hash: 2b59e9ba993835e2aca36c3d9df86a6674305a6c1379a206d6f89515a5279f6c
+  Sabse badi files:
+       858 MB  /sdcard/Movies/big-movie.mkv
+      50.0 MB  /sdcard/DCIM/Camera/VID_2026.mp4
+      50.0 MB  /sdcard/WhatsApp/Media/WhatsApp Video/VID_2026.mp4
+      50.0 MB  /sdcard/Download/VID_2026 (1).mp4
+      50.0 MB  /storage/1234-ABCD/Backup/birthday-final.mp4
+      19.1 MB  /sdcard/Movies/trip.mp4
+      18.1 MB  /sdcard/Download/trip-trimmed.mp4
+      14.3 MB  /sdcard/Download/old-app.apk
+       8.0 MB  /sdcard/Download/SBI-KYC-Update.apk
+       6.7 MB  /data/local/tmp/payload.apk
+       5.8 MB  /sdcard/WhatsApp/Media/family-photo.jpg.apk
+       4.8 MB  /sdcard/Android/data/com.whatsapp/files/backup.db
+       3.9 MB  /sdcard/Download/📸 birthday photo.jpg
+       3.8 MB  /storage/1234-ABCD/Music/song.mp3
+       3.1 MB  /sdcard/DCIM/Camera/IMG_1002.jpg
+
+--------------------------------------------------------------------------
+PERMISSIONS / ACCESS — kya scan hua, kya band hai aur kyun
+--------------------------------------------------------------------------
+  ADB shell legally jahan pahunch sakta hai, wo poora scan hua. Neeche saaf likha hai kya mila, kya band hai aur kyun — "poora phone 100%" ka jhootha daava koi tool imaandari se nahi kar sakta.
+  Mode: deep (saari accessible storage) | Total files seen: 39 | Cap: 60000 | Alias overlap hataaya: 2 (wahi file doosre raaste se)
+  Scan hui jagah:
+    /sdcard — 32 files [scanned]  (Internal storage (Download/DCIM/WhatsApp/Android/data/media/obb sab isme))
+    /storage/emulated/10 — 1 files [scanned]  (Doosra user/profile 10 ki shared storage)
+    /storage/1234-ABCD — 3 files [scanned]  (SD card)
+    /data/local/tmp — 2 files [scanned]  (ADB temp folder (yahan padi cheez aksar sideload/debug ki hoti hai))
+  Zaroori folders:
+    /sdcard/Android/data — 1 files [scanned]
+    /sdcard/Android/media — 1 files [scanned]
+    /sdcard/Android/obb — 0 files [scanned]
+    /sdcard/Download — 13 files [scanned]
+    /sdcard/DCIM — 4 files [scanned]
+  Alias skip (wahi jagah, doosra naam): /storage/emulated/0 (= /sdcard, wahi jagah); /storage/self/primary (= /sdcard, wahi jagah)
+  MediaStore cross-check: scanned (3 files, 1 listing se extra mile)
+  Root mode: OFF (default; pehle-se-rooted phone par --root)
+  Band jagah (aur kyun — ye Android ki security hai):
+    X /data/data (har app ka private data: chats ke database, login tokens, settings)
+      Android ka sandbox. Bina root ke KOI app ya tool — hum bhi nahi — ye nahi padh sakta, aur yahi phone ki sabse badi security hai. Phone pehle se rooted hai to --root se sirf path/size dikh sakta hai; ye tool phone ko root/exploit kabhi nahi karega
+    X /data/misc/keystore, lock screen aur fingerprint data
+      Hardware-backed secure jagah. Root ke saath bhi asli keys/fingerprint nahi nikalte, aur nikalne ki koshish ye tool karta hi nahi
+    X Doosre user/work profile ka app-private data
+      Profile isolation — shared storage dikh sakti hai (upar areas me), private data nahi
+    X Kuch apps ke scoped-storage hisse (Android 11+)
+      Jo folder Android ne ADB shell ke liye band rakha, wo listing me nahi aata. MediaStore cross-check isiliye hai, lekin wo bhi sirf media files tak hai
+  System partitions: /system, /vendor, /product ke naam ADB ko aksar dikhte hain (read-only listing), lekin wo OS ki apni files hain — duplicate/malicious file scan me daalne se sirf noise aata, isliye scan nahi kiye. System ki health bootloader/SELinux/verified-boot/root-indicator checks se hoti hai (Security section)
+
+--------------------------------------------------------------------------
+DUPLICATE FILES — 3 category
+--------------------------------------------------------------------------
+  1) Exact duplicates = content bilkul same, naam chahe alag ho. 2) Similar naam = naam lagbhag same, content same ya alag — label padho. 3) Similar content = zyadatar tukde same (trim/edit wali copy), khud verify karo.
+
+  === 1. EXACT DUPLICATES (content bilkul same, naam chahe alag ho) ===
+  Method: sha256sum computed on the phone itself (content never copied to PC); naam alag ho tab bhi pakda jaata hai | Minimum size: 100 KB
+  3 group(s), 6 extra copy(ies), TOTAL WASTED: 157 MB (165086400 bytes)
+  READ-ONLY: tool kuch delete nahi karta. Sirf naam/path/size/hash dekha gaya, file ka content PC par kabhi nahi aaya. Kaunsi copy rakhni hai ye tum decide karo.
+
+  1. VID_2026.mp4 / VID_2026 (1).mp4 / birthday-final.mp4  —  4 copies × 50.0 MB (52428800 bytes each)  |  WASTED: 150 MB
+     hash: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+     - /sdcard/DCIM/Camera/VID_2026.mp4
+     - /sdcard/WhatsApp/Media/WhatsApp Video/VID_2026.mp4
+     - /sdcard/Download/VID_2026 (1).mp4
+     - /storage/1234-ABCD/Backup/birthday-final.mp4
+     Suggestion: Ek copy rakho (sabse saaf folder wali, jaise DCIM/Pictures), baaki khud phone ke file manager se delete karo. WhatsApp/Telegram wali copy aam tor par extra hoti hai.
+
+  2. IMG_1001.jpg / IMG_1001 (1).jpg  —  3 copies × 2.3 MB (2400000 bytes each)  |  WASTED: 4.6 MB
+     hash: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+     - /sdcard/DCIM/Camera/IMG_1001.jpg
+     - /sdcard/Pictures/IMG_1001.jpg
+     - /storage/1234-ABCD/DCIM/IMG_1001 (1).jpg
+     Suggestion: Ek copy rakho (sabse saaf folder wali, jaise DCIM/Pictures), baaki khud phone ke file manager se delete karo. WhatsApp/Telegram wali copy aam tor par extra hoti hai.
+
+  3. शादी-वीडियो.mp4 / शादी-वीडियो (1).mp4  —  2 copies × 2.9 MB (3000000 bytes each)  |  WASTED: 2.9 MB
+     hash: eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+     - /sdcard/DCIM/शादी-वीडियो.mp4
+     - /sdcard/Download/शादी-वीडियो (1).mp4
+     Suggestion: Ek copy rakho (sabse saaf folder wali, jaise DCIM/Pictures), baaki khud phone ke file manager se delete karo. WhatsApp/Telegram wali copy aam tor par extra hoti hai.
+
+  === 2. SIMILAR NAAM (content same ya alag — label padho) ===
+  1. VID_2026.mp4 / VID_2026 (1).mp4 — 3 files, total 150 MB  [Content BILKUL SAME hai (confirmed duplicate)]
+     - /sdcard/DCIM/Camera/VID_2026.mp4  (50.0 MB, 52428800 bytes)
+     - /sdcard/WhatsApp/Media/WhatsApp Video/VID_2026.mp4  (50.0 MB, 52428800 bytes)
+     - /sdcard/Download/VID_2026 (1).mp4  (50.0 MB, 52428800 bytes)
+     Ek copy rakho, baaki khud hata sakte ho.
+  2. IMG_1001.jpg / IMG_1001 (1).jpg — 3 files, total 6.9 MB  [Content BILKUL SAME hai (confirmed duplicate)]
+     - /sdcard/DCIM/Camera/IMG_1001.jpg  (2.3 MB, 2400000 bytes)
+     - /sdcard/Pictures/IMG_1001.jpg  (2.3 MB, 2400000 bytes)
+     - /storage/1234-ABCD/DCIM/IMG_1001 (1).jpg  (2.3 MB, 2400000 bytes)
+     Ek copy rakho, baaki khud hata sakte ho.
+  3. report-a.pdf / report-b.pdf — 2 files, total 1.9 MB  [Naam similar hai lekin content ALAG hai]
+     - /sdcard/Documents/report-a.pdf  (977 KB, 1000000 bytes)
+     - /sdcard/Documents/report-b.pdf  (977 KB, 1000000 bytes)
+     Bina khole delete MAT karo — ye alag files hain, bas naam milta-julta hai.
+  4. Invoice.pdf / Invoice (1).pdf — 2 files, total 1.6 MB  [Naam similar hai lekin content ALAG hai]
+     - /sdcard/Documents/Invoice.pdf  (781 KB, 800000 bytes)
+     - /sdcard/Download/Invoice (1).pdf  (830 KB, 850000 bytes)
+     Bina khole delete MAT karo — ye alag files hain, bas naam milta-julta hai.
+  5. contract-final.pdf / contract-finl.pdf — 2 files, total 1.2 MB  [Naam similar hai lekin content ALAG hai]
+     - /sdcard/Documents/contract-final.pdf  (586 KB, 600000 bytes)
+     - /sdcard/Documents/contract-finl.pdf  (605 KB, 620000 bytes)
+     Bina khole delete MAT karo — ye alag files hain, bas naam milta-julta hai.
+
+  === 3. SIMILAR CONTENT (trim/edit wali copies, exact nahi) ===
+  Tukdon (chunks) ke hash se andaza hai: trim ki hui video, thoda edit kiya document, aakhir me kuch juda hua file pakda jaata hai. LIMIT: resize/recompress ki hui photo aur re-encode ki hui video ke tukde bilkul badal jaate hain, wo yahan NAHI dikhegi. Wo pakadne ke liye photos PC par copy karni padti (perceptual matching) — privacy ke liye ye tool wo karta hi nahi.
+  1. 80% same (4/5 tukde bilkul same)
+     - /sdcard/Download/trip-trimmed.mp4  (18.1 MB)
+     - /sdcard/Movies/trip.mp4  (19.1 MB)
+     Exact duplicate nahi hai — trim/edit wali copy lagti hai. Dono khol kar khud verify karo, phir jo nahi chahiye use hatao.
+
+--------------------------------------------------------------------------
+BACKGROUND ACTIVITY, USAGE AUR BATTERY
+--------------------------------------------------------------------------
+  Usage/battery data sirf is PC par rehta hai, kahin upload nahi hota. App ke naam aur time hain — koi message/photo/content nahi. Batterystats ke number Android ke ESTIMATE hain, meter reading nahi.
+  Abhi screen par: com.instagram.android
+  Background services: 4 | Processes: 5 | Scheduled jobs: 16
+  Background me kya chal raha hai (sabse purana pehle):
+    com.whatsapp .messaging.MessageService — 2 din 4 ghante se
+    com.instagram.android .push.PushService — 9 ghante 30 min se [foreground service]
+    com.sbi.kyc.update .SyncService — 7 ghante 15 min se [foreground service]
+    com.spotify.music .PlaybackService — 45 min se
+  Wakelocks (phone ko sone kaun nahi de raha):
+    com.instagram.android — com.instagram.android:VideoWakeLock (2 ghante 15 min se)
+    com.sbi.kyc.update — com.sbi.kyc.update:Sync (1 ghante 40 min se)
+  Sabse zyada use hone wale apps (screen time):
+    1. com.instagram.android — 5 ghante 30 min, 142 baar khula, last: 2026-12-11 11:00
+    2. com.whatsapp — 3 ghante 0 min, 98 baar khula, last: 2026-12-11 10:30
+    3. com.google.android.youtube — 2 ghante 0 min, 31 baar khula, last: 2026-12-10 22:00
+    4. com.spotify.music — 1 ghante 0 min, 12 baar khula, last: 2026-12-11 09:00
+  Sabse zyada CPU (abhi):
+    1. com.instagram.android — 32%
+    2. com.sbi.kyc.update — 8%
+    3. com.whatsapp — 5%
+    4. system_server — 3%
+  Sabse zyada RAM:
+    1. com.instagram.android — 869 MB
+    2. com.whatsapp — 446 MB
+    3. com.google.android.youtube — 205 MB
+    4. com.sbi.kyc.update — 117 MB
+  Sabse zyada storage (app + data):
+    1. com.whatsapp — 4.3 GB
+    2. com.instagram.android — 2.1 GB
+    3. com.spotify.music — 1.2 GB
+    4. com.google.android.youtube — 906 MB
+  Sabse zyada network:
+    1. com.instagram.android — 5.1 GB
+    2. com.whatsapp — 1.0 GB
+    3. com.sbi.kyc.update — 119 MB
+  Per-app battery estimate (Android ka estimate):
+    1. com.instagram.android — ~820 mAh  cpu=520 wifi=140 screen=160 
+    2. com.whatsapp — ~310 mAh  cpu=140 wifi=90 
+    3. com.sbi.kyc.update — ~260 mAh  cpu=180 gps=50 wifi=30 
+    4. com.google.android.youtube — ~190 mAh  cpu=90 screen=100 
+  Battery hints:
+    screenOn: 6h 12m 3s
+    screenOff: 10h 0m 0s
+    wifiOn: 14h 0m 0s
+    wifiRunning: 9h 30m 0s
+    mobileRadioActive: 3h 45m 0s
+    gps: 1h 20m 0s
+    signalScanning: 42m 0s
+    estimatedScreenMah: 640
+    estimatedCellMah: 120
+    estimatedWifiMah: 210
+  Brightness: 90%
+
+  *** BATTERY Q CONSUME HO RAHI HAI — main wajah, order me ***
+    1. com.instagram.android
+       Saboot: Android ka estimate: ~820 mAh khaya ( cpu=520 wifi=140 screen=160 ); abhi CPU ka 32% le raha hai; wakelock pakda hua hai (com.instagram.android:VideoWakeLock, 2 ghante 15 min se) — phone deep-sleep nahi ja pata; background service 9 ghante 30 min se chal rahi hai (.push.PushService); screen par sabse zyada time: 5 ghante 30 min; 14 background jobs schedule kiye hue hain
+       Fix: Settings > Apps > ye app > Battery > "Restricted" karo. Kaam ka nahi hai to uninstall. Social/video app hai to background data + notifications kam karo, aur app update karo (purane version me drain bugs hote hain).
+    2. com.sbi.kyc.update
+       Saboot: Android ka estimate: ~260 mAh khaya ( cpu=180 gps=50 wifi=30 ); abhi CPU ka 8% le raha hai; wakelock pakda hua hai (com.sbi.kyc.update:Sync, 1 ghante 40 min se) — phone deep-sleep nahi ja pata; background service 7 ghante 15 min se chal rahi hai (.SyncService)
+       Fix: Settings > Apps > ye app > Battery > "Restricted" karo. Kaam ka nahi hai to uninstall. Social/video app hai to background data + notifications kam karo, aur app update karo (purane version me drain bugs hote hain).
+    3. com.whatsapp
+       Saboot: Android ka estimate: ~310 mAh khaya ( cpu=140 wifi=90 ); abhi CPU ka 5% le raha hai; background service 2 din 4 ghante se chal rahi hai (.messaging.MessageService); screen par sabse zyada time: 3 ghante 0 min
+       Fix: Settings > Apps > ye app > Battery > "Restricted" karo. Kaam ka nahi hai to uninstall. Social/video app hai to background data + notifications kam karo, aur app update karo (purane version me drain bugs hote hain).
+    4. com.google.android.youtube
+       Saboot: Android ka estimate: ~190 mAh khaya ( cpu=90 screen=100 ); screen par sabse zyada time: 2 ghante 0 min
+       Fix: Settings > Apps > ye app > Battery > "Restricted" karo. Kaam ka nahi hai to uninstall. Social/video app hai to background data + notifications kam karo, aur app update karo (purane version me drain bugs hote hain).
+    5. Screen brightness bahut zyada (90%)
+       Saboot: Screen aam tor par sabse bada battery kharcha hai; screen on time: 6h 12m 3s
+       Fix: Adaptive brightness on karo, timeout 30 second rakho, dark mode (AMOLED par) help karta hai.
+    6. Phone garam chal raha hai (43.5°C)
+       Saboot: Garmi = tez drain + battery ageing
+       Fix: Cover hatao, charging ke time game/video mat chalao, upar wale CPU hog apps band karo.
+    7. Mobile network radio
+       Saboot: Mobile radio active: 3h 45m 0s; signal scanning: 42m 0s (kamzor signal me phone zyada power lagata hai)
+       Fix: Kamzor signal wali jagah Wi-Fi use karo, 5G ki jagah 4G try karo, doosri SIM band rakho agar use nahi hoti.
+    8. GPS / location
+       Saboot: GPS active: 1h 20m 0s
+       Fix: Settings > Location > App permissions me "All the time" wale apps ko "While using" karo.
+    9. VPN hamesha on
+       Saboot: Saara traffic encrypt ho kar ja raha hai
+       Fix: Zaroorat na ho to VPN band rakho.
+    10. system_server
+       Saboot: abhi CPU ka 3% le raha hai
+       Fix: Settings > Apps > ye app > Battery > "Restricted" karo. Kaam ka nahi hai to uninstall. Social/video app hai to background data + notifications kam karo, aur app update karo (purane version me drain bugs hote hain).
+
+--------------------------------------------------------------------------
+RUNTIME & NETWORK
+--------------------------------------------------------------------------
+  establishedConnections: 0
+  note: Remote IP addresses report me nahi likhe (privacy). Sirf ports aur count.
+  listening 5555/tcp — all interfaces (network se reachable ho sakta hai)
+  listening 5037/tcp — all interfaces (network se reachable ho sakta hai)
+  listening 5353/udp — all interfaces (network se reachable ho sakta hai)
+
+--------------------------------------------------------------------------
+HONEST LIMITATIONS
+--------------------------------------------------------------------------
+  - Bina root ke /data/data (app-private data) aur kuch system hisse Android kisi ko nahi padhne deta. Internal + SD card + USB-OTG + doosre profiles ki shared storage + MediaStore scan hota hai; --root sirf pehle-se-rooted phone par path/size deta hai. Ye tool phone ko root/exploit/lock-bypass kabhi nahi karta.
+  - Similar-content chunk hash se banta hai: resize/recompress ki hui photo ya re-encode video nahi pakdi jaati (uske liye photos PC par copy karni padti, jo privacy ke liye nahi karte).
+  - Bluetooth se ADB scan possible hi nahi hai (Android me aisa transport nahi hai) — non-wired raasta Wi-Fi hai.
+  - Malware check heuristic hai (installer + permissions + known indicators). Antivirus guarantee nahi hai.
+  - Hardware "detected/responding" check hota hai. Camera photo, mic, speaker, touch jaise physical test haath se karne padte hain.
+  - Batterystats/usage ke number Android ke estimate hain aur OEM ke hisaab se badalte hain.
+  - Purane Android par kai commands hote hi nahi — wo hisse Untested + reason ke saath aate hain, jhootha pass nahi.
+
+Audit log (exact read-only commands) alag file me hai: *-audit.txt
+Scan ke baad USB/wireless debugging band kar do: Settings > Developer options > USB debugging OFF.
